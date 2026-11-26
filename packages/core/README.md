@@ -6,12 +6,10 @@ Zero runtime dependencies. A typed local inverted index with atomic mutations, r
 
 ## Installation and reference
 
-Install in your application:
+Version 0.1.0 is awaiting npm publication. Use this command once the package is published.
 
 ```sh
 npm install @searchivo/core@0.1.0
 ```
-
-See [installation and release availability](https://searchivo.netlify.app/docs/tutorial/).
 
 [Full API reference and examples](https://searchivo.netlify.app/docs/reference-core/) · [Official website](https://searchivo.netlify.app/) · [Working Angular application](https://searchivo-market.netlify.app/)

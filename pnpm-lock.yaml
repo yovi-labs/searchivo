@@ -145,7 +145,7 @@ importers:
   packages/angular:
     dependencies:
       '@angular/core':
-        specifier: 22.2.3
+        specifier: '>=22.2.3 <22.4.0'
         version: 22.2.3(@angular/compiler@22.2.3)(rxjs@7.8.2)
     devDependencies:
       '@searchivo/core':

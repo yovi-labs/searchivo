@@ -1,6 +1,6 @@
 # @searchivo/angular
 
-Angular 22.2.3 integration. Core remains usable without Angular or RxJS.
+Angular Signals integration. Core remains usable without Angular or RxJS.
 
 Create a binding with `createSearchivo(localSource(engine))`. Add `binding.provide()` to a standalone component's providers and `SearchivoInputDirective` to its imports. Retrieve the typed handle using `binding.inject()` in an injection context.
 
@@ -10,12 +10,10 @@ Each provider scope owns its controller, and DestroyRef disposes it. IME input i
 
 ## Installation and reference
 
-Install in your application:
+Version 0.1.0 is awaiting npm publication. The adapter requires Angular `>=22.2.3 <22.4.0`. Use this command once both packages are published.
 
 ```sh
 npm install @searchivo/angular@0.1.0 @searchivo/core@0.1.0
 ```
-
-See [installation and release availability](https://searchivo.netlify.app/docs/tutorial/).
 
 [Full API reference and examples](https://searchivo.netlify.app/docs/reference-angular/) · [Official website](https://searchivo.netlify.app/) · [Working Angular application](https://searchivo-market.netlify.app/)

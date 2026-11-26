@@ -20,6 +20,6 @@ Install Searchivo in your Angular application and build a search experience that
 
 ## Ship your integration
 
-Read [performance and complexity](performance.md) and [security and resource limits](security.md). Use the [changelog](../CHANGELOG.md) when upgrading. The tested Angular version is 22.2.3; exact compatibility is listed in the Angular reference.
+Read [performance and complexity](performance.md) and [security and resource limits](security.md). Use the [changelog](../CHANGELOG.md) when upgrading and the [Angular reference](reference-angular.md) to check compatibility.
 
 Repository development, release preparation and website deployment are covered in [Contributing](../CONTRIBUTING.md).

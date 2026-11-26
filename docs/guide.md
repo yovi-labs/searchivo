@@ -6,11 +6,11 @@ Searchivo turns the data your application already has into ranked results. Your 
 
 ### Install in your Angular application
 
+Version 0.1.0 is awaiting npm publication. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Use this command once both packages are published.
+
 ```sh
 npm install @searchivo/core@0.1.0 @searchivo/angular@0.1.0
 ```
-
-> **Release availability:** 0.1.0 is awaiting npm publication. Use this command once the release is published. Angular compatibility is tested with 22.2.3.
 
 Start with [the installation tutorial](tutorial.md), then add [the complete Angular component](angular.md). You install Searchivo as a dependency in your own project.
 

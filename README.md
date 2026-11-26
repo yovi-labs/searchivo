@@ -2,7 +2,7 @@
 
 **Search that fits your Angular app.**
 
-Add ranked search, typo tolerance, filters and suggestions to the interface you already own. Install Searchivo from npm, index your application's data, and render reactive results with Angular Signals.
+Add ranked search, typo tolerance, filters and suggestions to the interface you already own. Index your application's data and render reactive results with Angular Signals.
 
 [![Quality](https://github.com/yovi-labs/searchivo/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/yovi-labs/searchivo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-a6e3d4)](LICENSE)
@@ -20,11 +20,11 @@ Add ranked search, typo tolerance, filters and suggestions to the interface you 
 
 ## Install in your Angular application
 
+Version 0.1.0 is awaiting npm publication. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Use this command once both packages are published. See the [Angular compatibility reference](https://searchivo.netlify.app/docs/reference-angular/).
+
 ```sh
 npm install @searchivo/core@0.1.0 @searchivo/angular@0.1.0
 ```
-
-> **Release availability:** 0.1.0 is awaiting npm publication. The command above becomes available when published. Angular integration is tested with Angular 22.2.3; see [compatibility](https://searchivo.netlify.app/docs/reference-angular/).
 
 Install these dependencies in your own Angular project. Use the [installation guide](https://searchivo.netlify.app/docs/tutorial/) for the data model and the [Angular guide](https://searchivo.netlify.app/docs/angular/) for the full integration.
 
