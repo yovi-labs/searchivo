@@ -6,6 +6,7 @@ import {
   ElementRef,
   inject,
   InjectionToken,
+  Input,
   signal,
 } from "@angular/core";
 import type { Provider, Signal } from "@angular/core";
@@ -80,22 +81,42 @@ export class SearchivoInputDirective {
   private readonly input =
     inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
   private readonly binding = inject(SEARCHIVO_INPUT);
+  /** Milliseconds to wait after the last keystroke before searching; 0 searches on every input. */
+  @Input("searchivoDebounce") debounce = 0;
+  private timer: ReturnType<typeof setTimeout> | undefined;
   /** Composition state prevents searching unfinished IME input. */
   composing = false;
   constructor() {
     effect(() => {
       const query = this.binding.query();
-      if (!this.composing) this.input.value = query;
+      // Never overwrite text the user typed that has not been searched yet.
+      if (!this.composing && this.timer === undefined) this.input.value = query;
     });
+    inject(DestroyRef).onDestroy(() => this.cancelPending());
+  }
+  private cancelPending(): void {
+    clearTimeout(this.timer);
+    this.timer = undefined;
+  }
+  private submit(): void {
+    this.cancelPending();
+    const delay = this.debounce;
+    if (!(delay > 0)) {
+      this.binding.setQuery(this.input.value);
+      return;
+    }
+    this.timer = setTimeout(() => {
+      this.timer = undefined;
+      this.binding.setQuery(this.input.value);
+    }, delay);
   }
   /** Handle native input while preserving IME composition. */
   onInput(event: InputEvent): void {
-    if (!this.composing && !event.isComposing)
-      this.binding.setQuery(this.input.value);
+    if (!this.composing && !event.isComposing) this.submit();
   }
   /** Commit the final composed text. */
   onCompositionEnd(): void {
     this.composing = false;
-    this.binding.setQuery(this.input.value);
+    this.submit();
   }
 }

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import "@angular/compiler";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { Component, provideZonelessChangeDetection } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import {
@@ -111,4 +111,40 @@ test("IME composition defers search and prevents programmatic overwrites until c
   input.value = "ignored";
   input.dispatchEvent(new InputEvent("input", { isComposing: true }));
   expect(host.componentInstance.search.query()).toBe("phone");
+});
+test("debounce waits for the last keystroke, keeps typed text, and cancels on destroy", async () => {
+  vi.useFakeTimers();
+  try {
+    @Component({
+      standalone: true,
+      imports: [SearchivoInputDirective],
+      providers: binding.provide(),
+      template:
+        '<input searchivo [searchivoDebounce]="200" aria-label="Search">',
+    })
+    class DebouncedHost {
+      readonly search = binding.inject();
+    }
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection()],
+    });
+    const host = TestBed.createComponent(DebouncedHost);
+    host.detectChanges();
+    const input: HTMLInputElement = host.nativeElement.querySelector("input");
+    for (const text of ["p", "ph", "pho"]) {
+      input.value = text;
+      input.dispatchEvent(new InputEvent("input"));
+      vi.advanceTimersByTime(100);
+    }
+    expect(host.componentInstance.search.query()).toBe("");
+    vi.advanceTimersByTime(100);
+    expect(host.componentInstance.search.query()).toBe("pho");
+    input.value = "phone";
+    input.dispatchEvent(new InputEvent("input"));
+    host.destroy();
+    vi.advanceTimersByTime(500);
+    expect(host.componentInstance.search.query()).toBe("pho");
+  } finally {
+    vi.useRealTimers();
+  }
 });

@@ -1,5 +1,9 @@
-import { tokenize } from "./tokenize.js";
-import type { ScoreContribution, SearchEngine, SearchResult } from "./types.js";
+import type {
+  ScoreContribution,
+  SearchEngine,
+  SearchOptions,
+  SearchResult,
+} from "./types.js";
 /** Explicit explanation output. Timings include instrumentation overhead. */
 export interface SearchExplanation<T> {
   readonly normalizedQuery: string;
@@ -12,24 +16,28 @@ export interface SearchExplanation<T> {
     readonly instrumentedSearchMs: number;
   };
 }
-/** Explain an actual engine query. Supply fuzzy response terms to explain expanded retrieval. */
+/** Explain an actual engine query. Pass fuzzy `expansions` as `search.expansions` to explain corrected retrieval. */
 export function explainSearch<T>(
   engine: SearchEngine<T>,
   query: string,
   options: {
     readonly expandedTerms?: readonly string[];
+    /** Search options to explain, such as prefix matching or fuzzy expansions. */
+    readonly search?: SearchOptions;
     readonly now?: () => number;
   } = {},
 ): SearchExplanation<T> {
   const now = options.now ?? Date.now;
   const start = now();
   const normalizedQuery = query.normalize("NFKC").toLowerCase();
-  const tokens = [...new Set(tokenize(query))];
+  const tokens = [...new Set(engine.tokenize(query))];
   const expandedTerms = options.expandedTerms ?? tokens;
   const normalized = now();
   const contributions: ScoreContribution[] = [];
-  const results = engine.search(expandedTerms.join(" "), (contribution) =>
-    contributions.push(contribution),
+  const results = engine.search(
+    options.expandedTerms ? expandedTerms.join(" ") : query,
+    (contribution) => contributions.push(contribution),
+    options.search,
   );
   const complete = now();
   return {

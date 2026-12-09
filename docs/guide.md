@@ -180,7 +180,7 @@ Always give the input a visible label. Announce results with a status region, ke
 
 ## Performance methodology
 
-**Start small, measure with real queries, then tune.** The basic core consumer is measured at 1,248 gzip bytes. Seeded benchmarks cover 1,000, 10,000 and 100,000 documents and retain their environments and raw samples.
+**Start small, measure with real queries, then tune.** The basic core consumer is measured at 2,002 gzip bytes. Seeded benchmarks cover 1,000, 10,000 and 100,000 documents and retain their environments and raw samples.
 
 Those measurements help you understand costs, not predict your users' latency. Indexing, first-use fuzzy dictionary construction and transport overhead have different costs. [Performance guide](performance.md) · [Benchmark evidence](https://searchivo.netlify.app/benchmarks/).
 

@@ -1,4 +1,3 @@
-import { tokenize } from "./tokenize.js";
 import type { SearchEngine } from "./types.js";
 import type { CancellationSignal } from "./source.js";
 /** Prefix lookup over a lazily sorted dictionary. Empty/multi-token queries return no suggestions. */
@@ -10,11 +9,11 @@ export function createAutocomplete<T>(
   return (query, limit = 10) => {
     if (!Number.isSafeInteger(limit) || limit < 0 || limit > 1000)
       throw new Error("suggestion limit must be an integer in [0, 1000]");
-    const tokens = tokenize(query);
+    const tokens = engine.tokenize(query);
     if (tokens.length !== 1) return [];
-    if (version !== engine.version()) {
+    if (version !== engine.vocabularyVersion()) {
       dictionary = [...engine.vocabulary()].sort();
-      version = engine.version();
+      version = engine.vocabularyVersion();
     }
     const prefix = tokens[0]!;
     let low = 0,

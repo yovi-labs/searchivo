@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Search-as-you-type: opt-in prefix matching (`prefix: "last" | "all"`, per engine or per query), opt-in accent folding (`foldDiacritics`) shared by the engine, highlighter, autocomplete and explain, and fuzzy corrections that score below exact matches (`correctionWeight`, `minLength`). The fuzzy trie and autocomplete dictionary now rebuild only when the vocabulary changes. Result sorting no longer looks documents up per comparison. `SearchEngine` gains `tokenize()` and `vocabularyVersion()`; `SearchivoInputDirective` gains `[searchivoDebounce]`. Defaults for existing exact-match behavior are unchanged, except that fuzzy no longer corrects tokens under three characters.
+
 - Make public documentation Angular-first with npm installation, a complete standalone component, practical concepts, readable navigation and code panels. Separate contributor/release operations from consumer guides; keep MIT rights and the fork/pull-request contribution workflow explicit.
 
 - Prepare six synchronized public npm packages at 0.1.0, preserving current APIs. Public access metadata, registry-compatible packed dependencies, installed consumers, publish dry runs, clean-revision archives and SHA-256 manifests support maintainer publication. Workspace/apps remain private; no npm publication runs automatically.

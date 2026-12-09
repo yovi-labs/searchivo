@@ -1,5 +1,4 @@
-import { tokenize } from "./tokenize.js";
-import type { SearchEngine, SearchResult } from "./types.js";
+import type { SearchEngine, SearchOptions, SearchResult } from "./types.js";
 /** Limits for one-edit matching, using Unicode code points. */
 export interface FuzzyOptions {
   /** Maximum dictionary candidates evaluated per query token; default 128. */
@@ -8,11 +7,17 @@ export interface FuzzyOptions {
   readonly maxExpansions?: number;
   /** Maximum trie nodes visited per query token; default 4096. */
   readonly maxVisitedNodes?: number;
+  /** Shortest query token (in characters) that is corrected; shorter tokens match exactly. Default 3. */
+  readonly minLength?: number;
+  /** Score multiplier in (0, 1] for corrected terms relative to exact ones. Default 0.5. */
+  readonly correctionWeight?: number;
 }
 /** A query expansion with deterministic trie-traversal corrections. */
 export interface FuzzyResponse<T> {
   readonly results: readonly SearchResult<T>[];
   readonly terms: readonly string[];
+  /** Corrected terms and their score multipliers; pass as SearchOptions.expansions to reproduce the search. */
+  readonly expansions: ReadonlyMap<string, number>;
   /** True when candidate or expansion limits may have omitted corrections. */
   readonly truncated: boolean;
 }
@@ -50,8 +55,14 @@ export function createFuzzySearch<T>(
     maxCandidates = 128,
     maxExpansions = 16,
     maxVisitedNodes = 4096,
+    minLength = 3,
+    correctionWeight = 0.5,
   }: FuzzyOptions = {},
-): (query: string) => FuzzyResponse<T> {
+): (query: string, options?: SearchOptions) => FuzzyResponse<T> {
+  if (!Number.isSafeInteger(minLength) || minLength < 1)
+    throw new Error("minLength must be a positive integer");
+  if (!(correctionWeight > 0 && correctionWeight <= 1))
+    throw new Error("correctionWeight must be in (0, 1]");
   for (const [name, value] of Object.entries({
     maxCandidates,
     maxExpansions,
@@ -61,10 +72,10 @@ export function createFuzzySearch<T>(
       throw new Error(`${name} must be an integer in [1, 4096]`);
   let revision = -1;
   const root: Trie = { children: new Map() };
-  return (query) => {
+  return (query, searchOptions) => {
     if (query.length > 4096)
       throw new Error("fuzzy query must not exceed 4096 UTF-16 code units");
-    if (revision !== engine.version()) {
+    if (revision !== engine.vocabularyVersion()) {
       root.children.clear();
       for (const term of engine.vocabulary()) {
         if ([...term].length > 64) continue;
@@ -79,12 +90,13 @@ export function createFuzzySearch<T>(
         }
         node.term = term;
       }
-      revision = engine.version();
+      revision = engine.vocabularyVersion();
     }
-    const terms = new Set(tokenize(query));
+    const terms = new Set(engine.tokenize(query));
+    const corrections = new Map<string, number>();
     let truncated = false;
     for (const token of [...terms]) {
-      if ([...token].length > 64) continue;
+      if ([...token].length > 64 || [...token].length < minLength) continue;
       const chars = [...token];
       let candidates = 0,
         expansions = 0,
@@ -132,6 +144,7 @@ export function createFuzzySearch<T>(
           }
           candidates++;
           terms.add(node.term);
+          corrections.set(node.term, correctionWeight);
           expansions++;
         }
         if (Math.min(...row) <= 1)
@@ -143,8 +156,12 @@ export function createFuzzySearch<T>(
         visit(node, char, first, undefined, "");
     }
     return {
-      results: engine.search([...terms].join(" ")),
+      results: engine.search(query, undefined, {
+        ...searchOptions,
+        expansions: corrections,
+      }),
       terms: [...terms],
+      expansions: corrections,
       truncated,
     };
   };

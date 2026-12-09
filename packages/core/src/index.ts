@@ -1,4 +1,5 @@
 export { tokenize } from "./tokenize.js";
+export type { TokenizeOptions } from "./tokenize.js";
 export { createSearchEngine } from "./engine.js";
 export type {
   ScoreContribution,
@@ -8,6 +9,9 @@ export type {
   KeysOfType,
   FieldOptions,
   SearchConfig,
+  SearchOptions,
+  PrefixMode,
+  PrefixOptions,
   SearchResult,
   IndexStats,
   SearchEngine,

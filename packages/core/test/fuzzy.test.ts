@@ -93,12 +93,14 @@ test("candidate false positives, duplicate keys, caps and oversized terms", () =
   );
   expect(createFuzzySearch(engine)("ab").terms).not.toContain("bc");
   expect(createFuzzySearch(engine)("a".repeat(65)).results).toHaveLength(1);
-  expect(createFuzzySearch(engine, { maxCandidates: 1 })("ab").truncated).toBe(
-    true,
-  );
-  expect(createFuzzySearch(engine, { maxExpansions: 1 })("ab").truncated).toBe(
-    true,
-  );
+  expect(
+    createFuzzySearch(engine, { maxCandidates: 1, minLength: 1 })("ab")
+      .truncated,
+  ).toBe(true);
+  expect(
+    createFuzzySearch(engine, { maxExpansions: 1, minLength: 1 })("ab")
+      .truncated,
+  ).toBe(true);
   expect(() => createFuzzySearch(engine)("a".repeat(4097))).toThrow("4096");
   for (const maxCandidates of [0, -1, 1.5, NaN, 4097])
     expect(() => createFuzzySearch(engine, { maxCandidates })).toThrow(
@@ -153,7 +155,7 @@ test("trie pruning preserves all one-edit matches and enforces traversal bounds"
     { id: "id", fields: { text: {} } },
     words.map((text, id) => ({ id, text })),
   );
-  const fuzzy = createFuzzySearch(engine, { maxExpansions: 100 });
+  const fuzzy = createFuzzySearch(engine, { maxExpansions: 100, minLength: 1 });
   for (const query of words)
     expect(
       fuzzy(query)
@@ -161,9 +163,60 @@ test("trie pruning preserves all one-edit matches and enforces traversal bounds"
         .sort(),
     ).toEqual(words.filter((word) => withinOneEdit(query, word)).sort());
   expect(
-    createFuzzySearch(engine, { maxVisitedNodes: 1 })("aaa").truncated,
+    createFuzzySearch(engine, { maxVisitedNodes: 1, minLength: 1 })("aaa")
+      .truncated,
   ).toBe(true);
   expect(() => createFuzzySearch(engine, { maxVisitedNodes: 0 })).toThrow(
     "maxVisitedNodes",
   );
+});
+
+test("fuzzy corrections rank below exact matches and skip short tokens", () => {
+  const engine = createSearchEngine({ id: "id", fields: { text: {} } }, [
+    { id: 1, text: "lamb" },
+    { id: 2, text: "lamp" },
+    { id: 3, text: "ox" },
+    { id: 4, text: "on" },
+  ]);
+  const fuzzy = createFuzzySearch(engine);
+  const hits = fuzzy("lamp");
+  expect(hits.results.map((hit) => hit.id)).toEqual([2, 1]);
+  expect(hits.results[0]!.score).toBe(1);
+  expect(hits.results[1]!.score).toBe(0.5);
+  expect(hits.expansions.get("lamb")).toBe(0.5);
+  expect(fuzzy("ox").results.map((hit) => hit.id)).toEqual([3]);
+  expect(() => createFuzzySearch(engine, { correctionWeight: 0 })).toThrow(
+    "correctionWeight",
+  );
+  expect(() => createFuzzySearch(engine, { minLength: 0 })).toThrow(
+    "minLength",
+  );
+});
+test("fuzzy keeps its dictionary when upserts add no new terms", () => {
+  const engine = createSearchEngine({ id: "id", fields: { text: {} } }, [
+    { id: 1, text: "phone" },
+  ]);
+  const before = engine.vocabularyVersion();
+  engine.upsert([{ id: 1, text: "phone" }]);
+  expect(engine.vocabularyVersion()).toBe(before);
+  engine.upsert([{ id: 1, text: "phones" }]);
+  expect(engine.vocabularyVersion()).not.toBe(before);
+  expect(createFuzzySearch(engine)("phonse").results[0]?.id).toBe(1);
+});
+test("highlight can fold accents and mark prefix matches", () => {
+  expect(highlight("Café", "cafe")).toEqual([]);
+  expect(highlight("Café", "cafe", { foldDiacritics: true })).toEqual([
+    { start: 0, end: 4 },
+  ]);
+  expect(highlight("desk lamp", "des", { prefix: "last" })).toEqual([
+    { start: 0, end: 4 },
+  ]);
+  expect(highlight("desk lamp", "des ", { prefix: "last" })).toEqual([]);
+  expect(highlight("desk lamp", "des", { prefix: false })).toEqual([]);
+});
+test("highlight marks every prefix match in all mode", () => {
+  expect(highlight("desk lamp", "de la", { prefix: "all" })).toEqual([
+    { start: 0, end: 4 },
+    { start: 5, end: 9 },
+  ]);
 });

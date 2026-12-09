@@ -16,7 +16,7 @@ Add ranked search, typo tolerance, filters and suggestions to the interface you 
 - **An Angular fit:** readonly Signals, scoped providers and native input integration support OnPush and zoneless applications.
 - **Your interface:** build filters, facets, sorting, pagination and suggestions with your own HTML and styles.
 - **Local data, local search:** the zero-dependency core searches documents in your application without a hosted service. Index only data the current user is allowed to receive.
-- **Small by default:** optional entry points keep additional capabilities out of the basic core bundle, measured at 1,248 gzip bytes.
+- **Small by default:** optional entry points keep additional capabilities out of the basic core bundle, measured at 2,002 gzip bytes.
 
 ## Install in your Angular application
 
