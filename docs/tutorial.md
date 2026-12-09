@@ -4,12 +4,12 @@ Turn a list of products, articles or records into ranked search results. Install
 
 ## 1. Install with npm
 
-Version 0.1.0 is awaiting npm publication. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. See the [Angular compatibility reference](reference-angular.md).
+Version 0.1.1 is the current release. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. See the [Angular compatibility reference](reference-angular.md).
 
-Once both packages are published, run this command from your Angular application's directory.
+Run this command from your Angular application's directory.
 
 ```sh
-npm install @searchivo/core@0.1.0 @searchivo/angular@0.1.0
+npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1
 ```
 
 You do not need the Searchivo repository, its build tools or a hosted search service to use the library.

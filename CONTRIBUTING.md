@@ -1,6 +1,6 @@
 # Contributing to Searchivo
 
-Thanks for helping make search simpler to integrate and easier to understand. The active implementation branch is `develop`. Six public packages are prepared at 0.1.0; the workspace and applications remain private.
+Thanks for helping make search simpler to integrate and easier to understand. The active implementation branch is `develop`. Six public packages are prepared at 0.1.1; the workspace and applications remain private.
 
 ## Fork and propose a change
 

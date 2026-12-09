@@ -13,7 +13,7 @@ The packed-package validation starts a real local HTTP server and exercises this
 Install in your application:
 
 ```sh
-npm install @searchivo/adapters@0.1.0 @searchivo/core@0.1.0
+npm install @searchivo/adapters@0.1.1 @searchivo/core@0.1.1
 ```
 
 See [installation and release availability](https://searchivo.netlify.app/docs/tutorial/).

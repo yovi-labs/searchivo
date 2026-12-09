@@ -1,6 +1,6 @@
 {
   "name": "@searchivo/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Fast search. Simple API. Framework-independent typed search.",
   "type": "module",
   "sideEffects": false,
@@ -53,6 +53,10 @@
     "directory": "packages/core"
   },
   "license": "MIT",
+  "funding": {
+    "type": "ko-fi",
+    "url": "https://ko-fi.com/yovilabs"
+  },
   "publishConfig": {
     "access": "public"
   },

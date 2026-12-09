@@ -20,5 +20,5 @@ test("official and application deployments have independent roots and revisions"
   assert.equal(a.site, "official");
   assert.equal(b.site, "example");
   assert.equal(a.revision, b.revision);
-  assert.equal(a.packageVersion, "0.1.0");
+  assert.equal(a.packageVersion, "0.1.1");
 });

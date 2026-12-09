@@ -1,6 +1,6 @@
 {
   "name": "@searchivo/themes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "sideEffects": [
     "*.css"
   ],
@@ -18,6 +18,10 @@
     }
   },
   "license": "MIT",
+  "funding": {
+    "type": "ko-fi",
+    "url": "https://ko-fi.com/yovilabs"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/yovi-labs/searchivo.git",

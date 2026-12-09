@@ -6,10 +6,10 @@ Searchivo turns the data your application already has into ranked results. Your 
 
 ### Install in your Angular application
 
-Version 0.1.0 is awaiting npm publication. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Use this command once both packages are published.
+Version 0.1.1 is the current release. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Install both packages:
 
 ```sh
-npm install @searchivo/core@0.1.0 @searchivo/angular@0.1.0
+npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1
 ```
 
 Start with [the installation tutorial](tutorial.md), then add [the complete Angular component](angular.md). You install Searchivo as a dependency in your own project.
@@ -180,13 +180,13 @@ Always give the input a visible label. Announce results with a status region, ke
 
 ## Performance methodology
 
-**Start small, measure with real queries, then tune.** The basic core consumer is measured at 2,002 gzip bytes. Seeded benchmarks cover 1,000, 10,000 and 100,000 documents and retain their environments and raw samples.
+**Start small, measure with real queries, then tune.** The basic core consumer is measured at 1,992 gzip bytes. Seeded benchmarks cover 1,000, 10,000 and 100,000 documents and retain their environments and raw samples.
 
 Those measurements help you understand costs, not predict your users' latency. Indexing, first-use fuzzy dictionary construction and transport overhead have different costs. [Performance guide](performance.md) · [Benchmark evidence](https://searchivo.netlify.app/benchmarks/).
 
 ## Migration and troubleshooting
 
-Searchivo 0.1.0 is pre-1.0. Keep core and integration versions synchronized and review the [changelog](../CHANGELOG.md) when upgrading.
+Searchivo 0.1.1 is pre-1.0. Keep core and integration versions synchronized and review the [changelog](../CHANGELOG.md) when upgrading.
 
 | What you see             | Check first                                                                                     |
 | ------------------------ | ----------------------------------------------------------------------------------------------- |

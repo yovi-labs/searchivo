@@ -1,6 +1,6 @@
 {
   "name": "@searchivo/workers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "sideEffects": false,
   "files": [
@@ -9,7 +9,7 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "@searchivo/core": "0.1.0"
+    "@searchivo/core": "0.1.1"
   },
   "devDependencies": {
     "@searchivo/core": "workspace:*"
@@ -29,6 +29,10 @@
     }
   },
   "license": "MIT",
+  "funding": {
+    "type": "ko-fi",
+    "url": "https://ko-fi.com/yovilabs"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/yovi-labs/searchivo.git",

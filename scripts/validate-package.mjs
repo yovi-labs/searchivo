@@ -402,7 +402,7 @@ for (const packed of packs) {
   if (
     metadata.private === true ||
     metadata.publishConfig?.access !== "public" ||
-    metadata.version !== "0.1.0" ||
+    metadata.version !== "0.1.1" ||
     metadata.license !== "MIT" ||
     metadata.repository?.url !== "https://github.com/yovi-labs/searchivo.git"
   )
@@ -450,7 +450,7 @@ writeFileSync(
       dirty: Boolean(
         run("git", ["status", "--porcelain"], root).toString().trim(),
       ),
-      version: "0.1.0",
+      version: "0.1.1",
       publishDryRun: true,
       files: packs.map((packed) => ({
         name: packed.filename,
@@ -464,5 +464,5 @@ writeFileSync(
   ),
 );
 console.log(
-  "Validated six public 0.1.0 manifests, registry-compatible dependencies and npm publish dry runs; nothing was published.",
+  "Validated six public 0.1.1 manifests, registry-compatible dependencies and npm publish dry runs; nothing was published.",
 );

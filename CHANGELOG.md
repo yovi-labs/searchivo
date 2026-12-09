@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2026-12-09
+
+- Redesign the website with a light theme, floating navigation and the new Searchivo logo (`brand/`). Add playground controls and experiments for prefix matching and accent folding, and a "Search as you type" guide.
+- Pin build-toolchain `minimatch` 11.0.10 and `cross-spawn` 7.1.1 to clear the dependency audit; nothing in the published packages changes.
+- Fund development on [Ko-fi](https://ko-fi.com/yovilabs): funding links added to every package manifest, the repository sponsor button, the README and the website footer.
 
 - Search-as-you-type: opt-in prefix matching (`prefix: "last" | "all"`, per engine or per query), opt-in accent folding (`foldDiacritics`) shared by the engine, highlighter, autocomplete and explain, and fuzzy corrections that score below exact matches (`correctionWeight`, `minLength`). The fuzzy trie and autocomplete dictionary now rebuild only when the vocabulary changes. Result sorting no longer looks documents up per comparison. `SearchEngine` gains `tokenize()` and `vocabularyVersion()`; `SearchivoInputDirective` gains `[searchivoDebounce]`. Defaults for existing exact-match behavior are unchanged, except that fuzzy no longer corrects tokens under three characters.
 

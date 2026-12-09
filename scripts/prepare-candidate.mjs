@@ -17,7 +17,7 @@ if (
   receipt.files.length !== 6
 )
   throw new Error("Run packed validation from this clean revision first");
-if (receipt.version !== "0.1.0" || receipt.publishDryRun !== true)
+if (receipt.version !== "0.1.1" || receipt.publishDryRun !== true)
   throw new Error("Public npm dry runs must pass first");
 const out = `artifacts/release-${receipt.version}-${revision.slice(0, 12)}`;
 mkdirSync(out, { recursive: true });

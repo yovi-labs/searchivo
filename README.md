@@ -8,7 +8,8 @@ Add ranked search, typo tolerance, filters and suggestions to the interface you 
 
 [![Quality](https://github.com/yovi-labs/searchivo/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/yovi-labs/searchivo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-a6e3d4)](LICENSE)
-[![Version: 0.1.0](https://img.shields.io/badge/version-0.1.0-ff65b3)](CHANGELOG.md)
+[![Version: 0.1.1](https://img.shields.io/badge/version-0.1.1-ff65b3)](CHANGELOG.md)
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support-b83bd6)](https://ko-fi.com/yovilabs)
 
 [Official website](https://searchivo.netlify.app/) · [Documentation](https://searchivo.netlify.app/docs/) · [Angular quickstart](https://searchivo.netlify.app/docs/angular/) · [Try Searchivo Market](https://searchivo-market.netlify.app/)
 
@@ -18,14 +19,14 @@ Add ranked search, typo tolerance, filters and suggestions to the interface you 
 - **An Angular fit:** readonly Signals, scoped providers and native input integration support OnPush and zoneless applications.
 - **Your interface:** build filters, facets, sorting, pagination and suggestions with your own HTML and styles.
 - **Local data, local search:** the zero-dependency core searches documents in your application without a hosted service. Index only data the current user is allowed to receive.
-- **Small by default:** optional entry points keep additional capabilities out of the basic core bundle, measured at 2,002 gzip bytes.
+- **Small by default:** optional entry points keep additional capabilities out of the basic core bundle, measured at 1,992 gzip bytes.
 
 ## Install in your Angular application
 
-Version 0.1.0 is awaiting npm publication. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Use this command once both packages are published. See the [Angular compatibility reference](https://searchivo.netlify.app/docs/reference-angular/).
+Version 0.1.1 is the current release. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Install both packages. See the [Angular compatibility reference](https://searchivo.netlify.app/docs/reference-angular/).
 
 ```sh
-npm install @searchivo/core@0.1.0 @searchivo/angular@0.1.0
+npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1
 ```
 
 Install these dependencies in your own Angular project. Use the [installation guide](https://searchivo.netlify.app/docs/tutorial/) for the data model and the [Angular guide](https://searchivo.netlify.app/docs/angular/) for the full integration.
@@ -107,3 +108,7 @@ Searchivo is pre-1.0. Queries use token OR matching without stemming; empty quer
 For a proposed change, fork the repository, create a branch from `develop`, and open a pull request targeting `develop`. [Contributor setup and quality checks](CONTRIBUTING.md) are separate from installing the library.
 
 Searchivo is [MIT licensed](LICENSE). Preserve the copyright and license notices when redistributing copies or substantial portions. [Security reporting](SECURITY.md) · [Changelog](CHANGELOG.md).
+
+## Support the project
+
+Searchivo is free and MIT licensed. If it saves you time, you can support its development on [Ko-fi](https://ko-fi.com/yovilabs).

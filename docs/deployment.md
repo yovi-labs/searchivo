@@ -63,4 +63,4 @@ For local previews, run `pnpm preview:website` on port 4174 and `node scripts/se
 
 ## npm release
 
-Deployment does not publish packages. The [publishing guide](publishing.md) describes the 0.1.0 release bundle, six public tarballs, dry runs and required maintainer account/scope access. Historical private candidate ZIPs and measurements retain their original versions and revisions.
+Deployment does not publish packages. The [publishing guide](publishing.md) describes the 0.1.1 release bundle, six public tarballs, dry runs and required maintainer account/scope access. Historical private candidate ZIPs and measurements retain their original versions and revisions.

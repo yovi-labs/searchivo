@@ -9,7 +9,7 @@ Sass consumers can use `@use 'pkg:@searchivo/themes/scss' as searchivo` with the
 Install in your application:
 
 ```sh
-npm install @searchivo/themes@0.1.0
+npm install @searchivo/themes@0.1.1
 ```
 
 See [installation and release availability](https://searchivo.netlify.app/docs/tutorial/).

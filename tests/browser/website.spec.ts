@@ -24,7 +24,7 @@ test("npm onboarding leads into a readable Angular integration guide", async ({
     .first()
     .click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    "npm install @searchivo/core@0.1.0 @searchivo/angular@0.1.0",
+    "npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1",
   );
   await page
     .getByRole("navigation", { name: "On this page" })
@@ -176,7 +176,7 @@ test("documentation topic search, empty state, learning paths and copy", async (
     .first()
     .click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    "npm install @searchivo/core@0.1.0 @searchivo/angular@0.1.0",
+    "npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1",
   );
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -269,4 +269,31 @@ test("pagination, minimum length and safe rendering", async ({ page }) => {
   expect(
     await page.evaluate(() => document.body.scrollWidth <= innerWidth),
   ).toBe(true);
+});
+test("playground prefix and accent experiments match partial words and accents, in the worker too", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/playground/");
+  await page.getByRole("button", { name: /Match partial words/ }).click();
+  await expect(page.locator("#query")).toHaveValue("wire");
+  await expect(page.locator("#results article")).toHaveCount(3);
+  await expect(page.locator("#results mark").first()).toContainText(/wire/i);
+  await expect(page.locator("#usage-code")).toContainText("prefix: 'last'");
+  const local = await page.locator("#results").innerText();
+  await page.locator("#execution").selectOption("worker");
+  await expect.poll(() => page.locator("#results").innerText()).toBe(local);
+  await page.locator("#execution").selectOption("local");
+  await page.locator("#prefix").selectOption("off");
+  await expect(page.locator("#results")).toContainText("No matches");
+  await page.locator("#query").fill("wire ");
+  await page.locator("#prefix").selectOption("last");
+  await expect(page.locator("#results")).toContainText("No matches");
+  await page.getByRole("button", { name: /Ignore accents/ }).click();
+  await expect(page.locator("#query")).toHaveValue("cafe");
+  await expect(page.locator("#results")).toContainText("Bose");
+  await page.locator("#fold").uncheck();
+  await expect(page.locator("#results")).toContainText("No matches");
+  expect(errors).toEqual([]);
 });

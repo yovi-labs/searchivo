@@ -13,7 +13,7 @@ Measure worker startup, document transfer and query round trips with your own da
 Install in your application:
 
 ```sh
-npm install @searchivo/workers@0.1.0 @searchivo/core@0.1.0
+npm install @searchivo/workers@0.1.1 @searchivo/core@0.1.1
 ```
 
 See [installation and release availability](https://searchivo.netlify.app/docs/tutorial/).

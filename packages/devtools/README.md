@@ -9,7 +9,7 @@ For score details, import `explainSearch` from `@searchivo/core/explain`. It rec
 Install in your application:
 
 ```sh
-npm install @searchivo/devtools@0.1.0 @searchivo/core@0.1.0
+npm install @searchivo/devtools@0.1.1 @searchivo/core@0.1.1
 ```
 
 See [installation and release availability](https://searchivo.netlify.app/docs/tutorial/).

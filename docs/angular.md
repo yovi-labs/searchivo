@@ -4,10 +4,10 @@ Add ranked search to an existing standalone Angular component while keeping your
 
 ## Install in your application
 
-Version 0.1.0 is awaiting npm publication. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Use this command once both packages are published.
+Version 0.1.1 is the current release. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Install both packages:
 
 ```sh
-npm install @searchivo/core@0.1.0 @searchivo/angular@0.1.0
+npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1
 ```
 
 The [live Angular example](https://searchivo-market.netlify.app/#minimal) shows the result without any setup.
