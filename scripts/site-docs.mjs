@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 export const documentation = [
   ["Start here", "tutorial", "Install and build your first search"],
   ["Concepts", "guide", "Engine and integration concepts"],
+  ["Recipes", "search-as-you-type", "Search as you type"],
   ["Recipes", "angular", "Standalone Angular"],
   ["Recipes", "recipes", "Async search and HTTP"],
   ["Reference", "reference-core", "Engine, ranking and highlights"],

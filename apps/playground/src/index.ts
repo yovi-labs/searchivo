@@ -1,4 +1,4 @@
-import { createSearchEngine, tokenize } from "@searchivo/core";
+import { createSearchEngine } from "@searchivo/core";
 import { bm25 } from "@searchivo/core/bm25";
 import { createFuzzySearch } from "@searchivo/core/fuzzy";
 import { highlight } from "@searchivo/core/highlight";
@@ -24,6 +24,12 @@ export function mountPlayground(documents: readonly Product[]): () => void {
     suggestions = element<HTMLUListElement>("suggestions");
   const value = (id: string) => element<HTMLInputElement>(id).value;
   const checked = (id: string) => element<HTMLInputElement>(id).checked;
+  const prefixMode = (): "last" | "all" =>
+    value("prefix") === "all" ? "all" : "last";
+  const highlightOptions = () => ({
+    prefix: value("prefix") === "off" ? (false as const) : prefixMode(),
+    foldDiacritics: checked("fold"),
+  });
   const defaults = new Map(
     [
       ...document.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
@@ -52,8 +58,8 @@ export function mountPlayground(documents: readonly Product[]): () => void {
       {
         id: "id",
         fields: { name: { boost: Number(value("boost")) }, description: {} },
-        prefix: "last",
-        foldDiacritics: true,
+        ...(value("prefix") === "off" ? {} : { prefix: prefixMode() }),
+        foldDiacritics: checked("fold"),
         ...(value("ranking") === "bm25"
           ? {
               ranking: bm25({ k1: Number(value("k1")), b: Number(value("b")) }),
@@ -72,6 +78,8 @@ export function mountPlayground(documents: readonly Product[]): () => void {
         k1: value("k1"),
         b: value("b"),
         boost: value("boost"),
+        prefix: value("prefix"),
+        fold: String(checked("fold")),
       });
       const instance = new Worker(`/playground-worker.js?${params}`, {
         type: "module",
@@ -91,7 +99,7 @@ export function mountPlayground(documents: readonly Product[]): () => void {
   const controller = createSearchState<Product>(
     async (request, signal) => {
       const correction = checked("fuzzy") ? fuzzy(request.query) : undefined;
-      const expanded = correction?.terms ?? tokenize(request.query);
+      const expanded = correction?.terms ?? engine.tokenize(request.query);
       const currentWorker = worker;
       let hits;
       if (currentWorker) {
@@ -104,7 +112,9 @@ export function mountPlayground(documents: readonly Product[]): () => void {
       } else hits = correction?.results ?? engine.search(request.query);
       const explanation = checked("explain")
         ? explainSearch(engine, request.query, {
-            expandedTerms: expanded,
+            ...(correction
+              ? { search: { expansions: correction.expansions } }
+              : {}),
             now: () => performance.now(),
           })
         : undefined;
@@ -225,10 +235,7 @@ export function mountPlayground(documents: readonly Product[]): () => void {
       return;
     }
     let cursor = 0;
-    for (const range of highlight(text, query, {
-      prefix: "last",
-      foldDiacritics: true,
-    })) {
+    for (const range of highlight(text, query, highlightOptions())) {
       parent.append(document.createTextNode(text.slice(cursor, range.start)));
       const mark = document.createElement("mark");
       mark.textContent = text.slice(range.start, range.end);
@@ -248,9 +255,14 @@ export function mountPlayground(documents: readonly Product[]): () => void {
       Boolean(state.error),
     );
     const expanded = state.metadata?.expanded as readonly string[] | undefined;
-    const highlightQuery = expanded?.join(" ") ?? state.query;
+    const tokens = engine.tokenize(state.query);
+    // Corrections first, the typed query last, so "last word" prefix matching stays on what was typed.
+    const highlightQuery = [
+      ...(expanded?.filter((term) => !tokens.includes(term)) ?? []),
+      state.query,
+    ].join(" ");
     element("query-tokens").textContent =
-      `Query tokens: ${tokenize(state.query).join(" · ") || "none"} → Expanded terms: ${expanded?.join(" · ") || "none"}`;
+      `Query tokens: ${tokens.join(" · ") || "none"} → Expanded terms: ${expanded?.join(" · ") || "none"}`;
     const stats = engine.stats();
     element("index-stats").textContent =
       `${stats.documents} documents / ${stats.terms} terms`;
@@ -292,7 +304,7 @@ export function mountPlayground(documents: readonly Product[]): () => void {
       ? JSON.stringify(explanation, null, 2)
       : "Enable Explain Search to capture contributions. Worker explanations are recomputed locally with the same configuration.";
     element("usage-code").textContent =
-      `const engine = createSearchEngine<Product>({\n  id: 'id',\n  fields: { name: { boost: ${value("boost")} }, description: {} },\n  prefix: 'last',\n  foldDiacritics: true,\n${value("ranking") === "bm25" ? `  ranking: bm25({ k1: ${value("k1")}, b: ${value("b")} }),\n` : ""}});\nengine.add(products);\nconst hits = engine.search(${JSON.stringify(state.query)});`;
+      `const engine = createSearchEngine<Product>({\n  id: 'id',\n  fields: { name: { boost: ${value("boost")} }, description: {} },\n${value("prefix") === "off" ? "" : `  prefix: '${prefixMode()}',\n`}${checked("fold") ? "  foldDiacritics: true,\n" : ""}${value("ranking") === "bm25" ? `  ranking: bm25({ k1: ${value("k1")}, b: ${value("b")} }),\n` : ""}});\nengine.add(products);\nconst hits = engine.search(${JSON.stringify(state.query)});`;
     element("execution-note").textContent =
       value("execution") === "worker"
         ? "Worker ranking round trip; fuzzy expansion, refinements and optional explanations run locally."
@@ -361,6 +373,16 @@ export function mountPlayground(documents: readonly Product[]): () => void {
         element<HTMLInputElement>("explain").checked = true;
         element("experiment-note").textContent =
           "BM25: compare Apple results, then open Explain Search output to inspect each field contribution.";
+        break;
+      case "prefix":
+        input.value = "wire";
+        element("experiment-note").textContent =
+          "Search as you type: “wire” already finds “wireless”. Set Prefix matching to Off and the results disappear; add a space and the last-word expansion stops.";
+        break;
+      case "accents":
+        input.value = "cafe";
+        element("experiment-note").textContent =
+          "Accent folding: “cafe” finds “café” in the Bose description. Untick Ignore accents to see the exact-letter behavior.";
         break;
       case "worker":
         input.value = "laptop";

@@ -8,8 +8,15 @@ const options = new URL(self.location.href).searchParams;
 const engine = createSearchEngine<Product>({
   id: "id",
   fields: { name: { boost: Number(options.get("boost")) }, description: {} },
-  prefix: "last",
-  foldDiacritics: true,
+  ...(options.get("prefix") === "off"
+    ? {}
+    : {
+        prefix:
+          options.get("prefix") === "all"
+            ? ("all" as const)
+            : ("last" as const),
+      }),
+  foldDiacritics: options.get("fold") !== "false",
   ...(options.get("ranking") === "bm25"
     ? {
         ranking: bm25({

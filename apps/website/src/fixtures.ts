@@ -84,7 +84,7 @@ export const products = [
   {
     id: 11,
     name: "Bose QuietComfort",
-    description: "Comfortable headphones for music and quiet focus.",
+    description: "Comfortable headphones for music, a café or a flight.",
     category: "Audio",
     price: 329,
     stock: true,

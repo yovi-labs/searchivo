@@ -11,6 +11,7 @@ Install Searchivo in your Angular application and build a search experience that
 | Install the npm packages and search your data | [Installation tutorial](tutorial.md).                                |
 | Connect a native input and reactive results   | [Standalone Angular guide](angular.md).                              |
 | Understand indexes, ranking and refinements   | [Search concepts](guide.md).                                         |
+| Match partial words, accents and typos        | [Search as you type](search-as-you-type.md).                         |
 | Handle async results and a backend            | [Async recipes](recipes.md).                                         |
 | Tune relevance using real examples            | [Interactive playground](https://searchivo.netlify.app/playground/). |
 
