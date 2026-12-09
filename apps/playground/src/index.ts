@@ -52,6 +52,8 @@ export function mountPlayground(documents: readonly Product[]): () => void {
       {
         id: "id",
         fields: { name: { boost: Number(value("boost")) }, description: {} },
+        prefix: "last",
+        foldDiacritics: true,
         ...(value("ranking") === "bm25"
           ? {
               ranking: bm25({ k1: Number(value("k1")), b: Number(value("b")) }),
@@ -88,19 +90,18 @@ export function mountPlayground(documents: readonly Product[]): () => void {
   }
   const controller = createSearchState<Product>(
     async (request, signal) => {
-      const expanded = checked("fuzzy")
-        ? fuzzy(request.query).terms
-        : tokenize(request.query);
+      const correction = checked("fuzzy") ? fuzzy(request.query) : undefined;
+      const expanded = correction?.terms ?? tokenize(request.query);
       const currentWorker = worker;
       let hits;
       if (currentWorker) {
         await ready;
         hits = await currentWorker.request(
           "search",
-          expanded.join(" "),
+          correction ? expanded.join(" ") : request.query,
           signal,
         );
-      } else hits = engine.search(expanded.join(" "));
+      } else hits = correction?.results ?? engine.search(request.query);
       const explanation = checked("explain")
         ? explainSearch(engine, request.query, {
             expandedTerms: expanded,
@@ -224,7 +225,10 @@ export function mountPlayground(documents: readonly Product[]): () => void {
       return;
     }
     let cursor = 0;
-    for (const range of highlight(text, query)) {
+    for (const range of highlight(text, query, {
+      prefix: "last",
+      foldDiacritics: true,
+    })) {
       parent.append(document.createTextNode(text.slice(cursor, range.start)));
       const mark = document.createElement("mark");
       mark.textContent = text.slice(range.start, range.end);
@@ -288,7 +292,7 @@ export function mountPlayground(documents: readonly Product[]): () => void {
       ? JSON.stringify(explanation, null, 2)
       : "Enable Explain Search to capture contributions. Worker explanations are recomputed locally with the same configuration.";
     element("usage-code").textContent =
-      `const engine = createSearchEngine<Product>({\n  id: 'id',\n  fields: { name: { boost: ${value("boost")} }, description: {} },\n${value("ranking") === "bm25" ? `  ranking: bm25({ k1: ${value("k1")}, b: ${value("b")} }),\n` : ""}});\nengine.add(products);\nconst hits = engine.search(${JSON.stringify(state.query)});`;
+      `const engine = createSearchEngine<Product>({\n  id: 'id',\n  fields: { name: { boost: ${value("boost")} }, description: {} },\n  prefix: 'last',\n  foldDiacritics: true,\n${value("ranking") === "bm25" ? `  ranking: bm25({ k1: ${value("k1")}, b: ${value("b")} }),\n` : ""}});\nengine.add(products);\nconst hits = engine.search(${JSON.stringify(state.query)});`;
     element("execution-note").textContent =
       value("execution") === "worker"
         ? "Worker ranking round trip; fuzzy expansion, refinements and optional explanations run locally."

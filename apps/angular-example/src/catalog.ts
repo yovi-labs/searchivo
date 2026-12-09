@@ -37,6 +37,8 @@ const engine = createSearchEngine<CatalogProduct>(
       color: {},
     },
     ranking: bm25(),
+    prefix: "last",
+    foldDiacritics: true,
   },
   products,
 );
@@ -241,7 +243,10 @@ export class Catalog {
   parts(text: string) {
     const parts: { text: string; match: boolean }[] = [];
     let cursor = 0;
-    for (const range of highlight(text, this.search.query())) {
+    for (const range of highlight(text, this.search.query(), {
+      prefix: "last",
+      foldDiacritics: true,
+    })) {
       parts.push(
         { text: text.slice(cursor, range.start), match: false },
         { text: text.slice(range.start, range.end), match: true },
