@@ -1,6 +1,6 @@
-import type { DocumentId, KeysOfType, SearchResult } from "@anasmasti/core";
-import type { Scalar, FacetCount } from "@anasmasti/core/refinements";
-import type { SearchResponse, SearchSource } from "@anasmasti/core/source";
+import type { DocumentId, KeysOfType, SearchResult } from "@searchivo/core";
+import type { Scalar, FacetCount } from "@searchivo/core/refinements";
+import type { SearchResponse, SearchSource } from "@searchivo/core/source";
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }

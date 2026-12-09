@@ -88,7 +88,7 @@ run(
 );
 run(process.execPath, ["dist/example.js"], temp);
 const pkg = JSON.parse(
-  readFileSync(join(temp, "node_modules/@anasmasti/core/package.json"), "utf8"),
+  readFileSync(join(temp, "node_modules/@searchivo/core/package.json"), "utf8"),
 );
 if (pkg.private === true || Object.keys(pkg.dependencies ?? {}).length)
   throw new Error("Core must be publishable and dependency-free");
@@ -152,7 +152,7 @@ run(
 );
 const angularManifest = JSON.parse(
   readFileSync(
-    join(temp, "node_modules/@anasmasti/angular/package.json"),
+    join(temp, "node_modules/@searchivo/angular/package.json"),
     "utf8",
   ),
 );
@@ -187,15 +187,15 @@ run(
 );
 writeFileSync(
   join(temp, "workers.mjs"),
-  `import { createWorkerClient } from '@anasmasti/workers/client';
-import { attachWorkerRuntime } from '@anasmasti/workers/runtime';
-import { webTransport } from '@anasmasti/workers/web';
+  `import { createWorkerClient } from '@searchivo/workers/client';
+import { attachWorkerRuntime } from '@searchivo/workers/runtime';
+import { webTransport } from '@searchivo/workers/web';
 if ([createWorkerClient, attachWorkerRuntime, webTransport].some(value => typeof value !== 'function')) throw new Error('Invalid worker exports');`,
 );
 run(process.execPath, ["workers.mjs"], temp);
 writeFileSync(
   join(temp, "workers.ts"),
-  `import { createWorkerClient, type Transport } from '@anasmasti/workers/client';
+  `import { createWorkerClient, type Transport } from '@searchivo/workers/client';
 export function check(transport: Transport) { const client = createWorkerClient(transport, (value: unknown): value is {id: number} => typeof value === 'object' && value !== null && 'id' in value);
 // @ts-expect-error Search operation requires a string query.
 client.request('search', 42);
@@ -250,8 +250,8 @@ run(
 writeFileSync(
   join(temp, "http.mjs"),
   `import { createServer } from 'node:http';
-import { createHttpSource } from '@anasmasti/adapters';
-import { createCancellation } from '@anasmasti/core/source';
+import { createHttpSource } from '@searchivo/adapters';
+import { createCancellation } from '@searchivo/core/source';
 const server = createServer(async (request, response) => { let body = ''; for await (const part of request) body += part; const data = JSON.parse(body); response.setHeader('content-type', 'application/json'); response.end(JSON.stringify({ results: [{id:1,score:1,document:{id:1,name:data.query}}], total:1,facets:{} })); });
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 try { const source = createHttpSource({ endpoint: 'http://127.0.0.1:' + server.address().port, isDocument: value => typeof value === 'object' && value !== null && typeof value.id === 'number' && typeof value.name === 'string' });
@@ -283,7 +283,7 @@ run(
 );
 writeFileSync(
   join(temp, "devtools.mjs"),
-  `import { recordSearch } from '@anasmasti/devtools'; import { createSearchState } from '@anasmasti/core/state';
+  `import { recordSearch } from '@searchivo/devtools'; import { createSearchState } from '@searchivo/core/state';
 const controller = createSearchState(() => ({results:[],total:0,facets:{}})); const recorder = recordSearch(controller); await controller.search({query:'test'}); if (recorder.entries().at(-1).query !== 'test') throw new Error('Recorder failed'); recorder.dispose(); controller.dispose();`,
 );
 run(process.execPath, ["devtools.mjs"], temp);
@@ -313,11 +313,11 @@ run(
 );
 writeFileSync(
   join(temp, "themes.mjs"),
-  `import {readFileSync} from 'node:fs'; const css = readFileSync(new URL(import.meta.resolve('@anasmasti/themes/css')), 'utf8'); if (!css.includes('.searchivo-theme') || !css.includes(':focus-visible')) throw new Error('Theme CSS missing');`,
+  `import {readFileSync} from 'node:fs'; const css = readFileSync(new URL(import.meta.resolve('@searchivo/themes/css')), 'utf8'); if (!css.includes('.searchivo-theme') || !css.includes(':focus-visible')) throw new Error('Theme CSS missing');`,
 );
 run(process.execPath, ["themes.mjs"], temp);
 const css = compileString(
-  '@use "pkg:@anasmasti/themes/scss" as theme; .consumer { @include theme.tokens($accent: #abcdef); }',
+  '@use "pkg:@searchivo/themes/scss" as theme; .consumer { @include theme.tokens($accent: #abcdef); }',
   { importers: [new NodePackageImporter(temp)] },
 ).css;
 if (!css.includes("--searchivo-accent: #abcdef"))

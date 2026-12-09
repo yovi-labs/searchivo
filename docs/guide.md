@@ -9,7 +9,7 @@ Searchivo turns the data your application already has into ranked results. Your 
 Version 0.1.1 is the current release. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Install both packages:
 
 ```sh
-npm install @anasmasti/core@0.1.1 @anasmasti/angular@0.1.1
+npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1
 ```
 
 Start with [the installation tutorial](tutorial.md), then add [the complete Angular component](angular.md). You install Searchivo as a dependency in your own project.
@@ -19,7 +19,7 @@ Start with [the installation tutorial](tutorial.md), then add [the complete Angu
 Choose the fields users recognize. A help center might search a title and body; a catalog might search a product name and description. Give titles a boost when a title match should matter more.
 
 ```ts
-import { createSearchEngine } from "@anasmasti/core";
+import { createSearchEngine } from "@searchivo/core";
 
 type Article = { id: number; title: string; body: string };
 const search = createSearchEngine<Article>({
@@ -38,15 +38,15 @@ The result includes the document, its stable ID and its relevance score. Render 
 Start with exact search. Add a feature when it solves a concrete problem: BM25 for longer documents, fuzzy matching for typos, filters for narrowing a catalog, or suggestions while someone types. Optional imports stay separate from the basic engine.
 
 ```ts
-import { createSearchEngine } from "@anasmasti/core";
-import { bm25 } from "@anasmasti/core/bm25";
-import { createFuzzySearch } from "@anasmasti/core/fuzzy";
-import { highlight } from "@anasmasti/core/highlight";
-import { refine } from "@anasmasti/core/refinements";
-import { createAutocomplete } from "@anasmasti/core/suggestions";
-import { localSource } from "@anasmasti/core/source";
-import { createSearchState } from "@anasmasti/core/state";
-import { explainSearch } from "@anasmasti/core/explain";
+import { createSearchEngine } from "@searchivo/core";
+import { bm25 } from "@searchivo/core/bm25";
+import { createFuzzySearch } from "@searchivo/core/fuzzy";
+import { highlight } from "@searchivo/core/highlight";
+import { refine } from "@searchivo/core/refinements";
+import { createAutocomplete } from "@searchivo/core/suggestions";
+import { localSource } from "@searchivo/core/source";
+import { createSearchState } from "@searchivo/core/state";
+import { explainSearch } from "@searchivo/core/explain";
 type Product = { id: number; name: string; description: string; price: number };
 const engine = createSearchEngine<Product>({
   id: "id",
@@ -174,7 +174,7 @@ The optional recorder captures bounded local state summaries without sending doc
 
 ## Themes and accessibility
 
-**Make search feel native to your product.** Searchivo does not impose a component library. Keep your existing styles, or add optional scoped CSS from `@anasmasti/themes/css`.
+**Make search feel native to your product.** Searchivo does not impose a component library. Keep your existing styles, or add optional scoped CSS from `@searchivo/themes/css`.
 
 Always give the input a visible label. Announce results with a status region, keep keyboard focus predictable, and render highlights as text. An autocomplete popup needs its own complete keyboard and ARIA behavior. [Angular input guidance](angular.md#native-input-and-ime).
 

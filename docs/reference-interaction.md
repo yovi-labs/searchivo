@@ -4,7 +4,7 @@ These optional core entry points compose with the engine. [Live catalog](https:/
 
 ## Filters, facets, sorting and pagination
 
-Import `refine`, `Scalar`, `Filter<T>`, `Refinements<T>`, `FacetCount` and `RefinedResults<T>` from `@anasmasti/core/refinements`.
+Import `refine`, `Scalar`, `Filter<T>`, `Refinements<T>`, `FacetCount` and `RefinedResults<T>` from `@searchivo/core/refinements`.
 
 `refine(hits, options = {})` returns `{ results, total, facets }` without mutating its input. `Scalar` is string, number or boolean. Only scalar-valued fields can be filtered, sorted or faceted. The discriminated `Filter<T>` type ties a field to its values:
 
@@ -19,8 +19,8 @@ Import `refine`, `Scalar`, `Filter<T>`, `Refinements<T>`, `FacetCount` and `Refi
 Nonfinite/reversed range bounds and invalid pagination throw. Equality is strict; membership uses `includes`. Runtime field types are trusted local data, so validate remote data first. Filtering follows retrieval/ranking and cannot save that earlier work. Empty engine queries are not match-all queries.
 
 ```ts
-import { createSearchEngine } from "@anasmasti/core";
-import { refine } from "@anasmasti/core/refinements";
+import { createSearchEngine } from "@searchivo/core";
+import { refine } from "@searchivo/core/refinements";
 const engine = createSearchEngine({ id: "id", fields: { name: {} } }, [
   { id: 1, name: "Desk lamp", price: 49, category: "Home", inStock: true },
   { id: 2, name: "Desk chair", price: 129, category: "Office", inStock: false },
@@ -42,19 +42,19 @@ export { page };
 
 ## Autocomplete and groups
 
-Import `createAutocomplete`, `groupedSuggestions`, `SuggestionGroup` and `SuggestionSource` from `@anasmasti/core/suggestions`.
+Import `createAutocomplete`, `groupedSuggestions`, `SuggestionGroup` and `SuggestionSource` from `@searchivo/core/suggestions`.
 
 `createAutocomplete(engine)` returns `(query, limit = 10) => readonly string[]`. Keep the closure to reuse its sorted dictionary; mutation revisions invalidate it. `limit` must be a safe integer in `[0, 1000]`. Empty or multiple-token queries return `[]`; a single normalized token selects lexical dictionary prefixes. Suggestions are terms, not product titles, ranked popularity, or a full search response. Invalid limits throw even for empty queries.
 
 `groupedSuggestions(sources, query, signal)` returns `Promise<readonly SuggestionGroup[]>`, preserving configured group order. A `SuggestionSource` has `label` and async `suggest(query, signal)`. A `SuggestionGroup` has `label` and readonly string `suggestions`. Sources resolve concurrently; any source rejection rejects the entire call. Cancellation is checked before and after resolution; a source ignoring cancellation can delay rejection. Cancel old groups and handle rejection when new input arrives. Consumers own keyboard popup semantics; the [playground](https://searchivo.netlify.app/playground/) demonstrates ArrowDown, Enter and Escape.
 
 ```ts
-import { createSearchEngine } from "@anasmasti/core";
+import { createSearchEngine } from "@searchivo/core";
 import {
   createAutocomplete,
   groupedSuggestions,
-} from "@anasmasti/core/suggestions";
-import { createCancellation } from "@anasmasti/core/source";
+} from "@searchivo/core/suggestions";
+import { createCancellation } from "@searchivo/core/source";
 const engine = createSearchEngine({ id: "id", fields: { name: {} } }, [
   { id: 1, name: "Desk lamp" },
 ]);
@@ -78,7 +78,7 @@ export { groups };
 
 ## Source and cancellation contracts
 
-Import `SearchRequest<T>`, `SearchResponse<T>`, `SearchSource<T>`, `CancellationSignal`, `localSource` and `createCancellation` from `@anasmasti/core/source`.
+Import `SearchRequest<T>`, `SearchResponse<T>`, `SearchSource<T>`, `CancellationSignal`, `localSource` and `createCancellation` from `@searchivo/core/source`.
 
 `SearchRequest<T>` extends `Refinements<T>` with required `query: string`. `SearchResponse<T>` extends `RefinedResults<T>` with optional opaque readonly record `metadata`. `SearchSource<T>` is `(request, signal) => response | Promise<response>`. `localSource(engine)` runs engine retrieval then `refine`, rejecting if already cancelled. It cannot interrupt synchronous CPU work.
 
@@ -86,7 +86,7 @@ Import `SearchRequest<T>`, `SearchResponse<T>`, `SearchSource<T>`, `Cancellation
 
 ## Search state
 
-Import `createSearchState`, `SearchState<T>` and `SearchController<T>` from `@anasmasti/core/state`. `createSearchState(source, now = Date.now)` returns a controller. `SearchState` contains response fields plus `query`, `loading`, `error: unknown` and `duration` in milliseconds. Initial state has empty query/results/facets, total/duration zero, loading false, and error undefined.
+Import `createSearchState`, `SearchState<T>` and `SearchController<T>` from `@searchivo/core/state`. `createSearchState(source, now = Date.now)` returns a controller. `SearchState` contains response fields plus `query`, `loading`, `error: unknown` and `duration` in milliseconds. Initial state has empty query/results/facets, total/duration zero, loading false, and error undefined.
 
 | Controller method     | Behavior                                                                                                                                                                                                                                       |
 | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -100,4 +100,4 @@ Import `createSearchState`, `SearchState<T>` and `SearchController<T>` from `@an
 
 ## Debounce
 
-`createDebouncer<T>(run, schedule, delay)` is exported from `@anasmasti/core/state`, along with `Scheduler`. `delay` must be finite/nonnegative. A `Scheduler` is `(callback, delay) => cancelFunction`. There is no hidden timer dependency in core. Returned `submit(value)` cancels the pending callback and schedules the latest value; `cancel()` drops pending work and allows reuse; `dispose()` closes permanently and later submissions throw. Exceptions from `run` belong to the scheduler/caller; this helper does not catch them. See the [complete async recipe](recipes.md).
+`createDebouncer<T>(run, schedule, delay)` is exported from `@searchivo/core/state`, along with `Scheduler`. `delay` must be finite/nonnegative. A `Scheduler` is `(callback, delay) => cancelFunction`. There is no hidden timer dependency in core. Returned `submit(value)` cancels the pending callback and schedules the latest value; `cancel()` drops pending work and allows reuse; `dispose()` closes permanently and later submissions throw. Exceptions from `run` belong to the scheduler/caller; this helper does not catch them. See the [complete async recipe](recipes.md).

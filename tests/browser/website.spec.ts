@@ -24,7 +24,7 @@ test("npm onboarding leads into a readable Angular integration guide", async ({
     .first()
     .click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    "npm install @anasmasti/core@0.1.1 @anasmasti/angular@0.1.1",
+    "npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1",
   );
   await page
     .getByRole("navigation", { name: "On this page" })
@@ -176,7 +176,7 @@ test("documentation topic search, empty state, learning paths and copy", async (
     .first()
     .click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    "npm install @anasmasti/core@0.1.1 @anasmasti/angular@0.1.1",
+    "npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1",
   );
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.setViewportSize({ width: 390, height: 844 });

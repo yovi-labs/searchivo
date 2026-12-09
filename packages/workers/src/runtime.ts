@@ -1,5 +1,5 @@
-import type { SearchEngine } from "@anasmasti/core";
-import { createAutocomplete } from "@anasmasti/core/suggestions";
+import type { SearchEngine } from "@searchivo/core";
+import { createAutocomplete } from "@searchivo/core/suggestions";
 import { record, validRequest } from "./protocol.js";
 import type { Transport } from "./protocol.js";
 /** Attach an engine constructed in the worker. Never sends or evaluates strategy functions. */

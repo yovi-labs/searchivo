@@ -1,4 +1,4 @@
-# @anasmasti/angular
+# @searchivo/angular
 
 Angular Signals integration. Core remains usable without Angular or RxJS.
 
@@ -13,7 +13,7 @@ Each provider scope owns its controller, and DestroyRef disposes it. IME input i
 Version 0.1.1 is the current release. The adapter requires Angular `>=22.2.3 <22.4.0`. Install both packages:
 
 ```sh
-npm install @anasmasti/angular@0.1.1 @anasmasti/core@0.1.1
+npm install @searchivo/angular@0.1.1 @searchivo/core@0.1.1
 ```
 
 [Full API reference and examples](https://searchivo.netlify.app/docs/reference-angular/) · [Official website](https://searchivo.netlify.app/) · [Working Angular application](https://searchivo-market.netlify.app/)

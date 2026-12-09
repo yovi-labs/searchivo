@@ -39,10 +39,10 @@ function check(dir, allowed) {
 }
 for (const [name, allowed] of Object.entries({
   core: [],
-  angular: ["@anasmasti/core", "@angular/core"],
-  workers: ["@anasmasti/core"],
-  adapters: ["@anasmasti/core"],
-  devtools: ["@anasmasti/core"],
+  angular: ["@searchivo/core", "@angular/core"],
+  workers: ["@searchivo/core"],
+  adapters: ["@searchivo/core"],
+  devtools: ["@searchivo/core"],
 }))
   check(`packages/${name}/src`, allowed);
 console.log("All library dependency directions and no-any boundaries passed");

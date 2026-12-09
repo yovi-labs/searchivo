@@ -1,15 +1,15 @@
-import { createSearchEngine } from "@anasmasti/core";
-import { bm25 } from "@anasmasti/core/bm25";
-import { createFuzzySearch } from "@anasmasti/core/fuzzy";
-import { highlight } from "@anasmasti/core/highlight";
-import { refine } from "@anasmasti/core/refinements";
-import type { Filter } from "@anasmasti/core/refinements";
-import { createAutocomplete } from "@anasmasti/core/suggestions";
-import { createSearchState, createDebouncer } from "@anasmasti/core/state";
-import { explainSearch } from "@anasmasti/core/explain";
-import type { SearchExplanation } from "@anasmasti/core/explain";
-import { createWorkerClient } from "@anasmasti/workers/client";
-import { webTransport } from "@anasmasti/workers/web";
+import { createSearchEngine } from "@searchivo/core";
+import { bm25 } from "@searchivo/core/bm25";
+import { createFuzzySearch } from "@searchivo/core/fuzzy";
+import { highlight } from "@searchivo/core/highlight";
+import { refine } from "@searchivo/core/refinements";
+import type { Filter } from "@searchivo/core/refinements";
+import { createAutocomplete } from "@searchivo/core/suggestions";
+import { createSearchState, createDebouncer } from "@searchivo/core/state";
+import { explainSearch } from "@searchivo/core/explain";
+import type { SearchExplanation } from "@searchivo/core/explain";
+import { createWorkerClient } from "@searchivo/workers/client";
+import { webTransport } from "@searchivo/workers/web";
 import { isProduct } from "./model.js";
 import type { Product } from "./model.js";
 function element<T extends HTMLElement>(id: string): T {

@@ -1,5 +1,5 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { createCancellation } from "@anasmasti/core/source";
+import { createCancellation } from "@searchivo/core/source";
 import { createHttpSource, parseSearchResponse } from "../src/index.js";
 type Doc = { id: number; name: string; stock: boolean };
 const isDoc = (v: unknown): v is Doc =>

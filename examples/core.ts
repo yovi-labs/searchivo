@@ -1,12 +1,12 @@
-import { createSearchEngine } from "@anasmasti/core";
-import { bm25 } from "@anasmasti/core/bm25";
-import { createFuzzySearch } from "@anasmasti/core/fuzzy";
-import { highlight } from "@anasmasti/core/highlight";
-import { refine } from "@anasmasti/core/refinements";
-import { createAutocomplete } from "@anasmasti/core/suggestions";
-import { localSource } from "@anasmasti/core/source";
-import { createSearchState } from "@anasmasti/core/state";
-import { explainSearch } from "@anasmasti/core/explain";
+import { createSearchEngine } from "@searchivo/core";
+import { bm25 } from "@searchivo/core/bm25";
+import { createFuzzySearch } from "@searchivo/core/fuzzy";
+import { highlight } from "@searchivo/core/highlight";
+import { refine } from "@searchivo/core/refinements";
+import { createAutocomplete } from "@searchivo/core/suggestions";
+import { localSource } from "@searchivo/core/source";
+import { createSearchState } from "@searchivo/core/state";
+import { explainSearch } from "@searchivo/core/explain";
 type Product = { id: number; name: string; description: string };
 const search = createSearchEngine<Product>({
   id: "id",

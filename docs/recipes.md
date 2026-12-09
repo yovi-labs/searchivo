@@ -7,10 +7,10 @@ Use a `SearchSource` to separate retrieval from user interaction. These examples
 Cancel pending debounce at IME start, and cancel active work on input if you want old loading states to stop immediately. The controller independently guards against stale responses. Always dispose both resources when the view is destroyed.
 
 ```ts
-import { createSearchEngine } from "@anasmasti/core";
-import { localSource } from "@anasmasti/core/source";
-import { createSearchState, createDebouncer } from "@anasmasti/core/state";
-import { recordSearch } from "@anasmasti/devtools";
+import { createSearchEngine } from "@searchivo/core";
+import { localSource } from "@searchivo/core/source";
+import { createSearchState, createDebouncer } from "@searchivo/core/state";
+import { recordSearch } from "@searchivo/devtools";
 const engine = createSearchEngine({ id: "id", fields: { name: {} } }, [
   { id: 1, name: "Desk lamp" },
 ]);
@@ -52,8 +52,8 @@ While loading, keep previous results visible and announce status with a live reg
 The following mocked fetch makes this example deterministic and executable without an external service. In the actual lab, the adapter POSTs to the deployed `/api/search` fixture, which searches four fictional products. It returns all matching hits and lets the lab refine locally; it is not a general backend implementing every request option. `/api/invalid` intentionally returns an invalid envelope to demonstrate validation errors.
 
 ```ts
-import { createHttpSource, parseSearchResponse } from "@anasmasti/adapters";
-import { createCancellation } from "@anasmasti/core/source";
+import { createHttpSource, parseSearchResponse } from "@searchivo/adapters";
+import { createCancellation } from "@searchivo/core/source";
 type Product = { id: number; name: string };
 const isProduct = (value: unknown): value is Product =>
   typeof value === "object" &&

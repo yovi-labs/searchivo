@@ -1,4 +1,4 @@
-import type { CancellationSignal } from "@anasmasti/core/source";
+import type { CancellationSignal } from "@searchivo/core/source";
 import { record, validResult } from "./protocol.js";
 import type { Operations, Transport } from "./protocol.js";
 export type { Operations, Transport } from "./protocol.js";

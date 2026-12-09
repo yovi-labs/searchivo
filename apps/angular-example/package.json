@@ -1,17 +1,17 @@
 {
-  "name": "@anasmasti/angular-example",
+  "name": "@searchivo/angular-example",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@anasmasti/angular": "workspace:*",
-    "@anasmasti/core": "workspace:*",
+    "@searchivo/angular": "workspace:*",
+    "@searchivo/core": "workspace:*",
     "@angular/core": "22.2.3",
     "@angular/common": "22.2.3",
     "@angular/platform-browser": "22.2.3",
     "rxjs": "7.8.2",
-    "@anasmasti/workers": "workspace:*",
-    "@anasmasti/adapters": "workspace:*",
-    "@anasmasti/devtools": "workspace:*",
-    "@anasmasti/themes": "workspace:*"
+    "@searchivo/workers": "workspace:*",
+    "@searchivo/adapters": "workspace:*",
+    "@searchivo/devtools": "workspace:*",
+    "@searchivo/themes": "workspace:*"
   }
 }

@@ -10,9 +10,9 @@ import {
   signal,
 } from "@angular/core";
 import type { Provider, Signal } from "@angular/core";
-import { createSearchState } from "@anasmasti/core/state";
-import type { SearchController, SearchState } from "@anasmasti/core/state";
-import type { SearchSource } from "@anasmasti/core/source";
+import { createSearchState } from "@searchivo/core/state";
+import type { SearchController, SearchState } from "@searchivo/core/state";
+import type { SearchSource } from "@searchivo/core/source";
 
 /** Minimal native-input binding, independent of document shape. */
 export interface SearchivoInput {

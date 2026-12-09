@@ -26,7 +26,7 @@ Add ranked search, typo tolerance, filters and suggestions to the interface you 
 Version 0.1.1 is the current release. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Install both packages. See the [Angular compatibility reference](https://searchivo.netlify.app/docs/reference-angular/).
 
 ```sh
-npm install @anasmasti/core@0.1.1 @anasmasti/angular@0.1.1
+npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1
 ```
 
 Install these dependencies in your own Angular project. Use the [installation guide](https://searchivo.netlify.app/docs/tutorial/) for the data model and the [Angular guide](https://searchivo.netlify.app/docs/angular/) for the full integration.
@@ -40,9 +40,9 @@ import {
   provideZonelessChangeDetection,
 } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import { createSearchEngine } from "@anasmasti/core";
-import { localSource } from "@anasmasti/core/source";
-import { createSearchivo, SearchivoInputDirective } from "@anasmasti/angular";
+import { createSearchEngine } from "@searchivo/core";
+import { localSource } from "@searchivo/core/source";
+import { createSearchivo, SearchivoInputDirective } from "@searchivo/angular";
 
 const engine = createSearchEngine({ id: "id", fields: { name: {} } }, [
   { id: 1, name: "Desk lamp" },
@@ -90,12 +90,12 @@ Type **desk** to see the matching product. Add your own documents and choose the
 
 | Package                                              | Use it for                                                                                    |
 | ---------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| [`@anasmasti/core`](packages/core/README.md)         | Typed indexing, relevance and optional fuzzy search, highlights, refinements and suggestions. |
-| [`@anasmasti/angular`](packages/angular/README.md)   | Angular Signals, component-scoped state and a native input directive.                         |
-| [`@anasmasti/themes`](packages/themes/README.md)     | Optional scoped CSS and Sass tokens for your interface.                                       |
-| [`@anasmasti/adapters`](packages/adapters/README.md) | Optional validated HTTP sources when your application searches through a backend.             |
-| [`@anasmasti/workers`](packages/workers/README.md)   | Optional background execution when measurements show main-thread work is too expensive.       |
-| [`@anasmasti/devtools`](packages/devtools/README.md) | Optional local state diagnostics during development.                                          |
+| [`@searchivo/core`](packages/core/README.md)         | Typed indexing, relevance and optional fuzzy search, highlights, refinements and suggestions. |
+| [`@searchivo/angular`](packages/angular/README.md)   | Angular Signals, component-scoped state and a native input directive.                         |
+| [`@searchivo/themes`](packages/themes/README.md)     | Optional scoped CSS and Sass tokens for your interface.                                       |
+| [`@searchivo/adapters`](packages/adapters/README.md) | Optional validated HTTP sources when your application searches through a backend.             |
+| [`@searchivo/workers`](packages/workers/README.md)   | Optional background execution when measurements show main-thread work is too expensive.       |
+| [`@searchivo/devtools`](packages/devtools/README.md) | Optional local state diagnostics during development.                                          |
 
 ## Learn and build
 

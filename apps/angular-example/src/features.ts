@@ -7,28 +7,28 @@ import {
   signal,
 } from "@angular/core";
 import { JsonPipe } from "@angular/common";
-import { createSearchEngine } from "@anasmasti/core";
-import { bm25 } from "@anasmasti/core/bm25";
-import { createFuzzySearch } from "@anasmasti/core/fuzzy";
-import { highlight } from "@anasmasti/core/highlight";
-import { refine } from "@anasmasti/core/refinements";
+import { createSearchEngine } from "@searchivo/core";
+import { bm25 } from "@searchivo/core/bm25";
+import { createFuzzySearch } from "@searchivo/core/fuzzy";
+import { highlight } from "@searchivo/core/highlight";
+import { refine } from "@searchivo/core/refinements";
 import {
   createAutocomplete,
   groupedSuggestions,
-} from "@anasmasti/core/suggestions";
-import { createCancellation, type SearchSource } from "@anasmasti/core/source";
-import { createDebouncer } from "@anasmasti/core/state";
-import { explainSearch } from "@anasmasti/core/explain";
+} from "@searchivo/core/suggestions";
+import { createCancellation, type SearchSource } from "@searchivo/core/source";
+import { createDebouncer } from "@searchivo/core/state";
+import { explainSearch } from "@searchivo/core/explain";
 import {
   createSearchivo,
   SEARCHIVO_INPUT,
   SearchivoInputDirective,
   type SearchivoInput,
-} from "@anasmasti/angular";
-import { createWorkerClient } from "@anasmasti/workers/client";
-import { webTransport } from "@anasmasti/workers/web";
-import { createHttpSource } from "@anasmasti/adapters";
-import { recordSearch } from "@anasmasti/devtools";
+} from "@searchivo/angular";
+import { createWorkerClient } from "@searchivo/workers/client";
+import { webTransport } from "@searchivo/workers/web";
+import { createHttpSource } from "@searchivo/adapters";
+import { recordSearch } from "@searchivo/devtools";
 import { products, isProduct, type Product } from "./features-data.js";
 const scope = createSearchivo<Product>((request, signal) =>
   activeSource(request, signal),

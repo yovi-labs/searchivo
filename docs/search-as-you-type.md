@@ -7,9 +7,9 @@ A search box is queried while the user is still typing, so `des` has to find "de
 Set both options on the engine. They apply to every query, to `engine.tokenize()`, to autocomplete and to explanations, so the whole stack agrees.
 
 ```ts
-import { createSearchEngine } from "@anasmasti/core";
-import { createFuzzySearch } from "@anasmasti/core/fuzzy";
-import { highlight } from "@anasmasti/core/highlight";
+import { createSearchEngine } from "@searchivo/core";
+import { createFuzzySearch } from "@searchivo/core/fuzzy";
+import { highlight } from "@searchivo/core/highlight";
 
 interface Product {
   id: number;

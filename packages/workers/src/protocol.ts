@@ -1,4 +1,4 @@
-import type { DocumentId, SearchResult } from "@anasmasti/core";
+import type { DocumentId, SearchResult } from "@searchivo/core";
 /** Transport owns message/error subscriptions; termination is explicitly optional. */
 export interface Transport {
   send(message: unknown): void;

@@ -1,4 +1,4 @@
-import { createSearchEngine } from "@anasmasti/core";
+import { createSearchEngine } from "@searchivo/core";
 import { products } from "./fixtures.js";
 // Preserve old public example bookmarks after moving the application to its own site.
 if (
@@ -134,7 +134,7 @@ if (input) {
   run();
 }
 if (document.querySelector("#playground"))
-  void import("@anasmasti/playground")
+  void import("@searchivo/playground")
     .then((module) => {
       const dispose = module.mountPlayground(products);
       window.addEventListener("pagehide", (event) => {
