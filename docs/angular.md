@@ -7,7 +7,7 @@ Add ranked search to an existing standalone Angular component while keeping your
 Version 0.1.1 is the current release. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Install both packages:
 
 ```sh
-npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1
+npm install @anasmasti/core@0.1.1 @anasmasti/angular@0.1.1
 ```
 
 The [live Angular example](https://searchivo-market.netlify.app/#minimal) shows the result without any setup.
@@ -23,9 +23,9 @@ import {
   provideZonelessChangeDetection,
 } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import { createSearchEngine } from "@searchivo/core";
-import { localSource } from "@searchivo/core/source";
-import { createSearchivo, SearchivoInputDirective } from "@searchivo/angular";
+import { createSearchEngine } from "@anasmasti/core";
+import { localSource } from "@anasmasti/core/source";
+import { createSearchivo, SearchivoInputDirective } from "@anasmasti/angular";
 
 const engine = createSearchEngine({ id: "id", fields: { name: {} } }, [
   { id: 1, name: "Desk lamp" },

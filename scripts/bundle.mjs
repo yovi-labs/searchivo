@@ -34,8 +34,8 @@ mkdirSync("artifacts", { recursive: true });
 writeFileSync("artifacts/bundle.json", JSON.stringify(report, null, 2));
 console.log(report);
 const angular = await build({
-  entryPoints: ["packages/angular/dist/fesm2022/searchivo-angular.mjs"],
-  external: ["@angular/*", "@searchivo/*"],
+  entryPoints: ["packages/angular/dist/fesm2022/anasmasti-angular.mjs"],
+  external: ["@angular/*", "@anasmasti/*"],
   bundle: true,
   format: "esm",
   minify: true,

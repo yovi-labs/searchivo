@@ -1,7 +1,7 @@
-import { createSearchEngine } from "@searchivo/core";
-import { bm25 } from "@searchivo/core/bm25";
-import { attachWorkerRuntime } from "@searchivo/workers/runtime";
-import { webTransport } from "@searchivo/workers/web";
+import { createSearchEngine } from "@anasmasti/core";
+import { bm25 } from "@anasmasti/core/bm25";
+import { attachWorkerRuntime } from "@anasmasti/workers/runtime";
+import { webTransport } from "@anasmasti/workers/web";
 import { isProduct } from "./model.js";
 import type { Product } from "./model.js";
 const options = new URL(self.location.href).searchParams;

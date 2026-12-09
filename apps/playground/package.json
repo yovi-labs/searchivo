@@ -1,12 +1,12 @@
 {
-  "name": "@searchivo/playground",
+  "name": "@anasmasti/playground",
   "private": true,
   "type": "module",
   "exports": {
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@searchivo/core": "workspace:*",
-    "@searchivo/workers": "workspace:*"
+    "@anasmasti/core": "workspace:*",
+    "@anasmasti/workers": "workspace:*"
   }
 }

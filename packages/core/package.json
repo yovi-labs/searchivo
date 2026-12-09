@@ -1,5 +1,5 @@
 {
-  "name": "@searchivo/core",
+  "name": "@anasmasti/core",
   "version": "0.1.1",
   "description": "Fast search. Simple API. Framework-independent typed search.",
   "type": "module",

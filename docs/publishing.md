@@ -1,6 +1,6 @@
 # Publishing Searchivo 0.1.1
 
-This repository prepares six public npm packages at synchronized version **0.1.1**. The root workspace and all applications remain private. Package builds, validation and release preparation do not publish anything. The maintainer performs publication with their own npm credentials and permission for the `@searchivo` scope.
+This repository prepares six public npm packages at synchronized version **0.1.1**. The root workspace and all applications remain private. Package builds, validation and release preparation do not publish anything. The maintainer performs publication with their own npm credentials and permission for the `@anasmasti` scope.
 
 ## Verify and create exact release artifacts
 
@@ -22,10 +22,10 @@ pnpm release:prepare
 npm login
 npm whoami
 npm org ls searchivo
-npm view @searchivo/core versions --json
+npm view @anasmasti/core versions --json
 ```
 
-The account needs publishing rights for the `@searchivo` organization/scope, including any required 2FA or trusted-publishing policy. A package lookup returning 404 does not prove the scope is available or that your account owns it. If the intended namespace differs, update every manifest, peer, import, example and document together and rerun validation. Never store npm tokens in Git, website assets or Notion.
+The account needs publishing rights for the `@anasmasti` organization/scope, including any required 2FA or trusted-publishing policy. A package lookup returning 404 does not prove the scope is available or that your account owns it. If the intended namespace differs, update every manifest, peer, import, example and document together and rerun validation. Never store npm tokens in Git, website assets or Notion.
 
 In this delivery's environment, `npm whoami` returned **401 Unauthorized**. Authentication and scope ownership therefore remain maintainer-side publication prerequisites; no attempt was made to publish.
 
@@ -34,18 +34,18 @@ In this delivery's environment, `npm whoami` returned **401 Unauthorized**. Auth
 Run these commands **from the generated release directory** after checking its manifest and hashes. These are manual publishing instructions, not commands run by the build:
 
 ```sh
-npm publish searchivo-core-0.1.1.tgz --access public
-npm publish searchivo-angular-0.1.1.tgz --access public
-npm publish searchivo-workers-0.1.1.tgz --access public
-npm publish searchivo-adapters-0.1.1.tgz --access public
-npm publish searchivo-devtools-0.1.1.tgz --access public
-npm publish searchivo-themes-0.1.1.tgz --access public
+npm publish anasmasti-core-0.1.1.tgz --access public
+npm publish anasmasti-angular-0.1.1.tgz --access public
+npm publish anasmasti-workers-0.1.1.tgz --access public
+npm publish anasmasti-adapters-0.1.1.tgz --access public
+npm publish anasmasti-devtools-0.1.1.tgz --access public
+npm publish anasmasti-themes-0.1.1.tgz --access public
 ```
 
 Wait until core 0.1.1 resolves from the registry before installing integrations that peer on it. Match your organization's authentication/2FA requirements. Public scoped access is also recorded in each package's `publishConfig`. npm versions are immutable; if a published artifact is wrong, fix forward with a new synchronized version rather than reusing 0.1.1.
 
 ## Verify the registry consumers
 
-After publication, verify each package's version, access, exports, peers, tarball integrity and provenance when configured. In a clean project install `@searchivo/core@0.1.1`, run the [first-search example](tutorial.md), then install the optional integration you need. Validate Angular in a 22.2.3 application with strict AOT, and CSS/Sass using their documented subpaths. Update the official site's availability message only after confirming the registry versions.
+After publication, verify each package's version, access, exports, peers, tarball integrity and provenance when configured. In a clean project install `@anasmasti/core@0.1.1`, run the [first-search example](tutorial.md), then install the optional integration you need. Validate Angular in a 22.2.3 application with strict AOT, and CSS/Sass using their documented subpaths. Update the official site's availability message only after confirming the registry versions.
 
 The website and [Market application](https://searchivo-market.netlify.app/) deploy independently of npm. Their working workspace builds do not imply the packages are already on the registry. No public release, npm publication or merge to main is performed automatically.

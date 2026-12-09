@@ -1,4 +1,4 @@
-# @searchivo/workers
+# @anasmasti/workers
 
 Optional worker execution. Import `createWorkerClient` from `/client`, `attachWorkerRuntime` from `/runtime`, and `webTransport` from `/web`. Construct the engine and any custom scoring functions inside the worker. Supply the same document validator at each boundary.
 
@@ -13,7 +13,7 @@ Measure worker startup, document transfer and query round trips with your own da
 Install in your application:
 
 ```sh
-npm install @searchivo/workers@0.1.1 @searchivo/core@0.1.1
+npm install @anasmasti/workers@0.1.1 @anasmasti/core@0.1.1
 ```
 
 See [installation and release availability](https://searchivo.netlify.app/docs/tutorial/).

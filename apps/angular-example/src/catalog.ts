@@ -8,19 +8,19 @@ import {
   type ElementRef,
 } from "@angular/core";
 import { CurrencyPipe, DecimalPipe } from "@angular/common";
-import { createSearchEngine } from "@searchivo/core";
-import { bm25 } from "@searchivo/core/bm25";
-import { createFuzzySearch } from "@searchivo/core/fuzzy";
-import { highlight } from "@searchivo/core/highlight";
-import { refine, type Filter } from "@searchivo/core/refinements";
-import { createAutocomplete } from "@searchivo/core/suggestions";
-import { createDebouncer } from "@searchivo/core/state";
+import { createSearchEngine } from "@anasmasti/core";
+import { bm25 } from "@anasmasti/core/bm25";
+import { createFuzzySearch } from "@anasmasti/core/fuzzy";
+import { highlight } from "@anasmasti/core/highlight";
+import { refine, type Filter } from "@anasmasti/core/refinements";
+import { createAutocomplete } from "@anasmasti/core/suggestions";
+import { createDebouncer } from "@anasmasti/core/state";
 import {
   createSearchivo,
   SEARCHIVO_INPUT,
   SearchivoInputDirective,
   type SearchivoInput,
-} from "@searchivo/angular";
+} from "@anasmasti/angular";
 import { generateCatalog, type CatalogProduct } from "./catalog-data.js";
 
 const products = generateCatalog();

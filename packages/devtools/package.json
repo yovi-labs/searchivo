@@ -1,5 +1,5 @@
 {
-  "name": "@searchivo/devtools",
+  "name": "@anasmasti/devtools",
   "version": "0.1.1",
   "type": "module",
   "sideEffects": false,
@@ -9,10 +9,10 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "@searchivo/core": "0.1.1"
+    "@anasmasti/core": "0.1.1"
   },
   "devDependencies": {
-    "@searchivo/core": "workspace:*"
+    "@anasmasti/core": "workspace:*"
   },
   "exports": {
     ".": {

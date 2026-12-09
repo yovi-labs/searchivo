@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { createSearchState } from "@searchivo/core/state";
+import { createSearchState } from "@anasmasti/core/state";
 import { recordSearch } from "../src/index.js";
 test("records bounded detached summaries and supports clear/dispose", async () => {
   const controller = createSearchState<{ id: number }>(() => ({

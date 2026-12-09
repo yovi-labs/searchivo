@@ -74,11 +74,11 @@ test("documentation searches the entire library and exposes integration referenc
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.goto(docsOrigin + "/api/");
   for (const name of [
-    "@searchivo/angular",
-    "@searchivo/workers/client",
-    "@searchivo/adapters",
-    "@searchivo/devtools",
-    "@searchivo/themes/css",
+    "@anasmasti/angular",
+    "@anasmasti/workers/client",
+    "@anasmasti/adapters",
+    "@anasmasti/devtools",
+    "@anasmasti/themes/css",
   ])
     await expect(
       page.getByRole("heading", { name, exact: true }),

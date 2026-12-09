@@ -9,7 +9,7 @@ Version 0.1.1 is the current release. The Angular adapter requires Angular `>=22
 Run this command from your Angular application's directory.
 
 ```sh
-npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1
+npm install @anasmasti/core@0.1.1 @anasmasti/angular@0.1.1
 ```
 
 You do not need the Searchivo repository, its build tools or a hosted search service to use the library.
@@ -23,7 +23,7 @@ An **index** is the searchable view of your data. Give each document a stable ID
 This complete example indexes two products. Searching `desk` ranks the desk lamp first because the match appears in its boosted name. The same engine stays alive as products change.
 
 ```ts
-import { createSearchEngine, tokenize } from "@searchivo/core";
+import { createSearchEngine, tokenize } from "@anasmasti/core";
 
 type Product = { id: string; name: string; description: string; price: number };
 const engine = createSearchEngine<Product>({

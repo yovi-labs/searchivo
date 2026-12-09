@@ -4,9 +4,9 @@ import {
   provideZonelessChangeDetection,
 } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import { createSearchEngine } from "@searchivo/core";
-import { localSource } from "@searchivo/core/source";
-import { createSearchivo, SearchivoInputDirective } from "@searchivo/angular";
+import { createSearchEngine } from "@anasmasti/core";
+import { localSource } from "@anasmasti/core/source";
+import { createSearchivo, SearchivoInputDirective } from "@anasmasti/angular";
 const engine = createSearchEngine({ id: "id", fields: { name: {} } }, [
   { id: 1, name: "Apple iPhone" },
   { id: 2, name: "Google Pixel" },

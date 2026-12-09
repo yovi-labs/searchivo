@@ -1,7 +1,7 @@
-import { createSearchEngine } from "@searchivo/core";
-import { bm25 } from "@searchivo/core/bm25";
-import { attachWorkerRuntime } from "@searchivo/workers/runtime";
-import { webTransport } from "@searchivo/workers/web";
+import { createSearchEngine } from "@anasmasti/core";
+import { bm25 } from "@anasmasti/core/bm25";
+import { attachWorkerRuntime } from "@anasmasti/workers/runtime";
+import { webTransport } from "@anasmasti/workers/web";
 import { products, isProduct, type Product } from "./features-data.js";
 attachWorkerRuntime(
   webTransport(self),

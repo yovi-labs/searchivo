@@ -4,7 +4,7 @@ Use the [first-search tutorial](tutorial.md) for installation and a complete wor
 
 ## Engine and tokenization
 
-Import `createSearchEngine`, `tokenize` and the following types from `@searchivo/core`.
+Import `createSearchEngine`, `tokenize` and the following types from `@anasmasti/core`.
 
 | Export                                        | Contract                                                                                                                                                                                         |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -34,14 +34,14 @@ Query terms combine with **OR**, repeated query terms count once, and empty/punc
 
 ## BM25 and custom ranking
 
-Import `bm25` and `BM25Options` from `@searchivo/core/bm25`. `bm25({ k1 = 1.2, b = 0.75 } = {})` returns a `RankingStrategy`. `k1` must be finite and positive; `b` must be finite in `[0, 1]`. Invalid options throw at construction. Pass the strategy as `SearchConfig.ranking`.
+Import `bm25` and `BM25Options` from `@anasmasti/core/bm25`. `bm25({ k1 = 1.2, b = 0.75 } = {})` returns a `RankingStrategy`. `k1` must be finite and positive; `b` must be finite in `[0, 1]`. Invalid options throw at construction. Pass the strategy as `SearchConfig.ranking`.
 
 `RankingStrategy` and `RankingContext` are core exports. The callback receives positive `frequency`, `documentFrequency`, `documentCount`, `fieldLength`, `averageFieldLength` and `boost`, and must return a finite nonnegative number. Keep it pure: do not mutate the engine from the callback. BM25 sums field-weighted contributions using document frequency across indexed fields; it is not BM25F and does not make fuzzy matches weaker than exact matches. Explanations reveal the actual contributions.
 
 ```ts
-import { createSearchEngine, type RankingStrategy } from "@searchivo/core";
-import { bm25 } from "@searchivo/core/bm25";
-import { explainSearch } from "@searchivo/core/explain";
+import { createSearchEngine, type RankingStrategy } from "@anasmasti/core";
+import { bm25 } from "@anasmasti/core/bm25";
+import { explainSearch } from "@anasmasti/core/explain";
 const engine = createSearchEngine(
   {
     id: "id",
@@ -63,16 +63,16 @@ export { explanation, custom };
 
 ## Fuzzy matching
 
-Import `createFuzzySearch`, `withinOneEdit`, `FuzzyOptions` and `FuzzyResponse<T>` from `@searchivo/core/fuzzy`.
+Import `createFuzzySearch`, `withinOneEdit`, `FuzzyOptions` and `FuzzyResponse<T>` from `@anasmasti/core/fuzzy`.
 
 `createFuzzySearch(engine, options = {})` returns a reusable `(query) => FuzzyResponse<T>` closure. Keep that closure between searches: its trie is built lazily, then rebuilt only when the dictionary gains or loses a term, so upserts that keep the vocabulary stable cost nothing. All option limits are safe integers in `[1, 4096]`: `maxCandidates = 128`, `maxExpansions = 16`, `maxVisitedNodes = 4096`, each applied per query token. Original tokens are always retained. Query tokens shorter than `minLength` (default 3) match exactly, because one edit on a two-letter word matches almost anything. Corrections score `correctionWeight` (default 0.5, range (0, 1]) times an exact hit; `FuzzyResponse.expansions` maps each correction to its weight, and the closure accepts `SearchOptions` (for example prefix matching) as a second argument. `terms` contains originals and accepted dictionary corrections; `results` ranks the expanded query; `truncated` means corrections may have been omitted. Candidate and expansion caps both bound accepted matches in this implementation.
 
 The distance is Optimal String Alignment with at most one insertion, deletion, substitution or adjacent transposition, using Unicode code points. `withinOneEdit(left, right)` returns a boolean using the strings as supplied; it does not tokenize or normalize. Queries longer than 4096 UTF-16 units throw. Tokens over 64 code points use exact matching only. Trie traversal is bounded, but building the trie and ranking expanded postings are separate costs.
 
 ```ts
-import { createSearchEngine } from "@searchivo/core";
-import { createFuzzySearch, withinOneEdit } from "@searchivo/core/fuzzy";
-import { highlight } from "@searchivo/core/highlight";
+import { createSearchEngine } from "@anasmasti/core";
+import { createFuzzySearch, withinOneEdit } from "@anasmasti/core/fuzzy";
+import { highlight } from "@anasmasti/core/highlight";
 const engine = createSearchEngine({ id: "id", fields: { name: {} } }, [
   { id: 1, name: "Wireless headphones" },
 ]);
@@ -91,6 +91,6 @@ The catalog applies fuzzy search only when exact retrieval is empty. The general
 
 ## Safe highlighting
 
-Import `highlight` and `HighlightRange` from `@searchivo/core/highlight`. `highlight(text, query)` returns `{ start, end }[]`, half-open UTF-16 ranges into the **original** text. It matches normalized whole tokens; it does not create HTML, fuzzy-expand, or return escaped strings. Pass fuzzy `terms.join(" ")` when you want corrected terms highlighted. A third argument `{ foldDiacritics, prefix }` must mirror the engine configuration so highlights agree with hits. Empty-token queries return `[]` without segmenting the text.
+Import `highlight` and `HighlightRange` from `@anasmasti/core/highlight`. `highlight(text, query)` returns `{ start, end }[]`, half-open UTF-16 ranges into the **original** text. It matches normalized whole tokens; it does not create HTML, fuzzy-expand, or return escaped strings. Pass fuzzy `terms.join(" ")` when you want corrected terms highlighted. A third argument `{ foldDiacritics, prefix }` must mirror the engine configuration so highlights agree with hits. Empty-token queries return `[]` without segmenting the text.
 
 Use `text.slice(start, end)` inside Angular interpolation or DOM text nodes, wrapping only the range in a `mark` element. Never use untrusted document text with `innerHTML` or Angular trust-bypass APIs. Grapheme mapping handles compatibility expansions, combining marks and astral characters; overlapping expansion ranges merge. `Intl.Segmenter` is required for nonempty queries. The catalog's source demonstrates a full text/range renderer; [security guidance](security.md) explains the boundary.

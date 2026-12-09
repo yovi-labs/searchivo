@@ -8,12 +8,12 @@ import {
   platformBrowserTesting,
 } from "@angular/platform-browser/testing";
 import { createSearchivo, SearchivoInputDirective } from "../src/index.js";
-import { createSearchEngine } from "@searchivo/core";
-import { localSource } from "@searchivo/core/source";
+import { createSearchEngine } from "@anasmasti/core";
+import { localSource } from "@anasmasti/core/source";
 import type {
   CancellationSignal,
   SearchResponse,
-} from "@searchivo/core/source";
+} from "@anasmasti/core/source";
 const binding = createSearchivo(
   localSource(
     createSearchEngine({ id: "id", fields: { name: {} } }, [

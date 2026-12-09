@@ -1,10 +1,10 @@
 {
-  "name": "@searchivo/website",
+  "name": "@anasmasti/website",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@searchivo/core": "workspace:*",
-    "@searchivo/playground": "workspace:*",
-    "@searchivo/themes": "workspace:*"
+    "@anasmasti/core": "workspace:*",
+    "@anasmasti/playground": "workspace:*",
+    "@anasmasti/themes": "workspace:*"
   }
 }

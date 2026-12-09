@@ -27,8 +27,8 @@ pnpm test:browser
 For manual production uploads with the authenticated Netlify CLI, explicitly select the project and directory:
 
 ```sh
-npx netlify-cli@27.16.2 deploy --site searchivo --filter @searchivo/website --dir dist/deploy/official --functions netlify/official-functions --no-build --prod
-npx netlify-cli@27.16.2 deploy --site searchivo-market --filter @searchivo/angular-example --dir dist/deploy/example --functions netlify/functions --no-build --skip-functions-cache --prod
+npx netlify-cli@27.16.2 deploy --site searchivo --filter @anasmasti/website --dir dist/deploy/official --functions netlify/official-functions --no-build --prod
+npx netlify-cli@27.16.2 deploy --site searchivo-market --filter @anasmasti/angular-example --dir dist/deploy/example --functions netlify/functions --no-build --skip-functions-cache --prod
 ```
 
 Set AWS_LAMBDA_JS_RUNTIME=nodejs24.x in the deploying shell for Market functions and verify the reported runtime after deployment. This is a nonsecret runtime selector. Functions must be bundled after the Angular build generates the fixture module. Local link state stays under ignored `.netlify` directories; explicit site IDs prevent accidental uploads to the other project. Manual deployment does not configure automatic Git deploys. On a Git-connected project, the next production-branch build replaces a manual upload.

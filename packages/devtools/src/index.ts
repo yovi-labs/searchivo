@@ -1,4 +1,4 @@
-import type { SearchController } from "@searchivo/core/state";
+import type { SearchController } from "@anasmasti/core/state";
 /** A small local state-transition summary; no document payloads or remote telemetry. */
 export interface SearchRecord {
   readonly query: string;

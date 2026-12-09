@@ -1,4 +1,4 @@
-# @searchivo/adapters
+# @anasmasti/adapters
 
 `createHttpSource({ endpoint, isDocument, facetFields, timeoutMs })` implements the portable SearchSource contract. Connect it to `createSearchState` or Angular's `createSearchivo`. The endpoint receives a POST JSON SearchRequest, including query, filters, facets, sorting and pagination.
 
@@ -13,7 +13,7 @@ The packed-package validation starts a real local HTTP server and exercises this
 Install in your application:
 
 ```sh
-npm install @searchivo/adapters@0.1.1 @searchivo/core@0.1.1
+npm install @anasmasti/adapters@0.1.1 @anasmasti/core@0.1.1
 ```
 
 See [installation and release availability](https://searchivo.netlify.app/docs/tutorial/).

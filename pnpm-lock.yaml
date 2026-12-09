@@ -94,22 +94,22 @@ importers:
       '@angular/platform-browser':
         specifier: 22.2.3
         version: 22.2.3(@angular/common@22.2.3(@angular/core@22.2.3(@angular/compiler@22.2.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.3(@angular/compiler@22.2.3)(rxjs@7.8.2))
-      '@searchivo/adapters':
+      '@anasmasti/adapters':
         specifier: workspace:*
         version: link:../../packages/adapters
-      '@searchivo/angular':
+      '@anasmasti/angular':
         specifier: workspace:*
         version: link:../../packages/angular
-      '@searchivo/core':
+      '@anasmasti/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@searchivo/devtools':
+      '@anasmasti/devtools':
         specifier: workspace:*
         version: link:../../packages/devtools
-      '@searchivo/themes':
+      '@anasmasti/themes':
         specifier: workspace:*
         version: link:../../packages/themes
-      '@searchivo/workers':
+      '@anasmasti/workers':
         specifier: workspace:*
         version: link:../../packages/workers
       rxjs:
@@ -118,28 +118,28 @@ importers:
 
   apps/playground:
     dependencies:
-      '@searchivo/core':
+      '@anasmasti/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@searchivo/workers':
+      '@anasmasti/workers':
         specifier: workspace:*
         version: link:../../packages/workers
 
   apps/website:
     dependencies:
-      '@searchivo/core':
+      '@anasmasti/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@searchivo/playground':
+      '@anasmasti/playground':
         specifier: workspace:*
         version: link:../playground
-      '@searchivo/themes':
+      '@anasmasti/themes':
         specifier: workspace:*
         version: link:../../packages/themes
 
   packages/adapters:
     devDependencies:
-      '@searchivo/core':
+      '@anasmasti/core':
         specifier: workspace:*
         version: link:../core
 
@@ -149,7 +149,7 @@ importers:
         specifier: '>=22.2.3 <22.4.0'
         version: 22.2.3(@angular/compiler@22.2.3)(rxjs@7.8.2)
     devDependencies:
-      '@searchivo/core':
+      '@anasmasti/core':
         specifier: workspace:*
         version: link:../core
 
@@ -157,7 +157,7 @@ importers:
 
   packages/devtools:
     devDependencies:
-      '@searchivo/core':
+      '@anasmasti/core':
         specifier: workspace:*
         version: link:../core
 
@@ -165,7 +165,7 @@ importers:
 
   packages/workers:
     devDependencies:
-      '@searchivo/core':
+      '@anasmasti/core':
         specifier: workspace:*
         version: link:../core
 

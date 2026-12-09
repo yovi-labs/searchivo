@@ -1,6 +1,6 @@
 import { expect, test, vi } from "vitest";
-import { createSearchEngine } from "@searchivo/core";
-import { createCancellation } from "@searchivo/core/source";
+import { createSearchEngine } from "@anasmasti/core";
+import { createCancellation } from "@anasmasti/core/source";
 import { createWorkerClient } from "../src/client.js";
 import { attachWorkerRuntime } from "../src/runtime.js";
 import { validRequest, validResult, record } from "../src/protocol.js";

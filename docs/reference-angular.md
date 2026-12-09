@@ -1,6 +1,6 @@
 # Angular API reference
 
-Import all symbols from `@searchivo/angular`. The adapter requires `@angular/core` `>=22.2.3 <22.4.0` and `@searchivo/core` 0.1.1. Keep your Angular framework packages on matching versions. The repository builds the adapter and its example with Angular 22.2.3, RxJS 7.8.2, TypeScript 6.0.3 and Node 24.22.1.
+Import all symbols from `@anasmasti/angular`. The adapter requires `@angular/core` `>=22.2.3 <22.4.0` and `@anasmasti/core` 0.1.1. Keep your Angular framework packages on matching versions. The repository builds the adapter and its example with Angular 22.2.3, RxJS 7.8.2, TypeScript 6.0.3 and Node 24.22.1.
 
 Fresh consumer installs of the 0.1.1 release candidate passed strict AOT on Angular 22.2.3, 22.2.6 and 22.3.0. The zoneless standalone example also passed a production build and browser smoke test on Angular 22.2.3.
 
