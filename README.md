@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/searchivo-logo.svg" alt="Searchivo" width="300"></p>
+
 # Searchivo
 
 **Search that fits your Angular app.**
