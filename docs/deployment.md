@@ -28,10 +28,10 @@ For manual production uploads with the authenticated Netlify CLI, explicitly sel
 
 ```sh
 npx netlify-cli@27.16.2 deploy --site searchivo --filter @searchivo/website --dir dist/deploy/official --functions netlify/official-functions --no-build --prod
-npx netlify-cli@27.16.2 deploy --site searchivo-market --filter @searchivo/angular-example --dir dist/deploy/example --functions netlify/functions --no-build --skip-functions-cache --prod
+npx netlify-cli@27.16.2 deploy --site searchivo-market --filter @searchivo/angular-example --dir dist/deploy/example --functions "$PWD/netlify/functions" --no-build --skip-functions-cache --prod
 ```
 
-Set AWS_LAMBDA_JS_RUNTIME=nodejs24.x in the deploying shell for Market functions and verify the reported runtime after deployment. This is a nonsecret runtime selector. Functions must be bundled after the Angular build generates the fixture module. Local link state stays under ignored `.netlify` directories; explicit site IDs prevent accidental uploads to the other project. Manual deployment does not configure automatic Git deploys. On a Git-connected project, the next production-branch build replaces a manual upload.
+Pass the Market functions directory as an absolute path: with `--filter`, a relative path publishes the site without its functions. Confirm the output says "2 functions". Set AWS_LAMBDA_JS_RUNTIME=nodejs24.x in the deploying shell for Market functions and verify the reported runtime after deployment. This is a nonsecret runtime selector. Functions must be bundled after the Angular build generates the fixture module. Local link state stays under ignored `.netlify` directories; explicit site IDs prevent accidental uploads to the other project. Manual deployment does not configure automatic Git deploys. On a Git-connected project, the next production-branch build replaces a manual upload.
 
 Both outputs include revision.json with source commit, site name and package version. Compare the source revision with passing CI before declaring the deployment final. The official project must contain no Angular fixture functions or feature-worker asset; endpoint/deployment regression tests enforce the output separation. Check actual deployment metadata as well as static files.
 
