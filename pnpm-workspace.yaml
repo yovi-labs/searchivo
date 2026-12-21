@@ -4,7 +4,9 @@ packages:
 overrides:
   minimatch: 11.0.10
   cross-spawn: 7.1.1
-  vite: 8.3.5
+  vite: 8.3.7
+  css-what: 8.1.0
+  "semver@^7": 7.8.6
 allowBuilds:
   esbuild: true
   "@parcel/watcher": true
