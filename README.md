@@ -1,10 +1,12 @@
-<p align="center"><img src="brand/searchivo-logo.svg" alt="Searchivo" width="300"></p>
+<div align="center">
+
+<img src="brand/searchivo-logo.svg" alt="Searchivo" width="300">
 
 # Searchivo
 
 **Search that fits your Angular app.**
 
-Add ranked search, typo tolerance, filters and suggestions to the interface you already own. Index your application's data and render reactive results with Angular Signals.
+Ranked search, typo tolerance, filters and suggestions for the interface you already own, rendered with Angular Signals.
 
 [![Quality](https://github.com/yovi-labs/searchivo/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/yovi-labs/searchivo/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-a6e3d4)](LICENSE)
@@ -12,6 +14,8 @@ Add ranked search, typo tolerance, filters and suggestions to the interface you 
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support-b83bd6)](https://ko-fi.com/yovilabs)
 
 [Official website](https://searchivo.netlify.app/) · [Documentation](https://searchivo.netlify.app/docs/) · [Angular quickstart](https://searchivo.netlify.app/docs/angular/) · [Try Searchivo Market](https://searchivo-market.netlify.app/)
+
+</div>
 
 ## Why Searchivo?
 
@@ -21,7 +25,13 @@ Add ranked search, typo tolerance, filters and suggestions to the interface you 
 - **Local data, local search:** the zero-dependency core searches documents in your application without a hosted service. Index only data the current user is allowed to receive.
 - **Small by default:** optional entry points keep additional capabilities out of the basic core bundle, measured at 1,992 gzip bytes.
 
-## Install in your Angular application
+## See the search experience
+
+[Searchivo Market](https://searchivo-market.netlify.app/) is a separate Angular application using the library: search 10,000 fictional products, refine by category, brand or price, sort, open details and save favorites. It demonstrates a complete product-discovery interface; products and prices are fictional and there is no checkout.
+
+[Interactive playground](https://searchivo.netlify.app/playground/) lets you compare search settings before integrating them. [Examples](https://searchivo.netlify.app/examples/) show how the same APIs fit different use cases.
+
+## Install
 
 Version 0.1.1 is the current release. The Angular adapter requires Angular `>=22.2.3 <22.4.0`. Install both packages. See the [Angular compatibility reference](https://searchivo.netlify.app/docs/reference-angular/).
 
@@ -31,7 +41,7 @@ npm install @searchivo/core@0.1.1 @searchivo/angular@0.1.1
 
 Install these dependencies in your own Angular project. Use the [installation guide](https://searchivo.netlify.app/docs/tutorial/) for the data model and the [Angular guide](https://searchivo.netlify.app/docs/angular/) for the full integration.
 
-## A complete Angular example
+## Quick start
 
 ```typescript
 import {
@@ -79,12 +89,6 @@ void bootstrapApplication(App, {
 ```
 
 Type **desk** to see the matching product. Add your own documents and choose the fields users should search. Give important fields a higher boost, then add filters or typo tolerance when your application needs them.
-
-## See the search experience
-
-[Searchivo Market](https://searchivo-market.netlify.app/) is a separate Angular application using the library: search 10,000 fictional products, refine by category, brand or price, sort, open details and save favorites. It demonstrates a complete product-discovery interface; products and prices are fictional and there is no checkout.
-
-[Interactive playground](https://searchivo.netlify.app/playground/) lets you compare search settings before integrating them. [Examples](https://searchivo.netlify.app/examples/) show how the same APIs fit different use cases.
 
 ## Choose the packages you need
 
