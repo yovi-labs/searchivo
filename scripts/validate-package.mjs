@@ -418,19 +418,24 @@ for (const packed of packs) {
         throw new Error(
           `Local dependency in published package: ${packed.name}`,
         );
-  run(
-    npm,
-    [
-      "publish",
-      "--dry-run",
-      "--ignore-scripts",
-      "--access",
-      "public",
-      "--json",
-      join(root, "artifacts", packed.filename),
-    ],
-    root,
-  );
+  try {
+    run(
+      npm,
+      [
+        "publish",
+        "--dry-run",
+        "--ignore-scripts",
+        "--access",
+        "public",
+        "--json",
+        join(root, "artifacts", packed.filename),
+      ],
+      root,
+    );
+  } catch (error) {
+    // Between releases the current version is already on npm; the dry run rejects only that.
+    if (!String(error.stdout).includes("previously published")) throw error;
+  }
   if (!packed.files.some((file) => file.path === "LICENSE"))
     throw new Error(`Missing license: ${packed.name}`);
   const paths = new Set(packed.files.map((file) => "./" + file.path));
